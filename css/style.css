@@ -1,0 +1,1598 @@
+/* =========================================================
+   Tokens (variables Figma)
+   ========================================================= */
+:root {
+  --bg-primary: #fff;
+  --bg-secondary: #2b1c1d;                      /* background/secondary (cartes sombres) */
+  --bg-cream: #f5f5ec;
+  --typo-primary: #211213;
+  --typo-secondary-inverse: rgba(245, 245, 236, 0.8); /* typography/secondary sur fond sombre */
+  --typo-secondary: rgba(63, 48, 49, 0.8);
+  --typo-light: #f5f5ec;
+  --typo-tertiary: rgba(33, 18, 19, 0.4);            /* typography/tertiary (placeholders) */
+  --typo-tertiary-inverse: rgba(227, 203, 168, 0.5); /* typography/tertiary (placeholders sur fond sombre) */
+  --stroke-secondary: rgba(63, 48, 49, 0.3);
+  --btn-primary: #211213;
+  --btn-primary-content: #e3cba8;
+
+  --font-primary: "Gambetta", Georgia, serif;
+  --font-secondary: "Futura PT", "Jost", "Futura", system-ui, sans-serif;
+
+  --fs-xs: 11px;
+  --fs-s: 15px;
+  --fs-m: 18px;
+  --fs-l: 22px;
+  --fs-2xl: 34px;
+  --fs-3xl: 43px;
+  --fs-4xl: 54px;
+
+  --container: 1372px;
+  --page-pad: 64px;
+  --radius: 5px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-font-smoothing: antialiased; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--typo-primary);
+  font-family: var(--font-secondary);
+  font-feature-settings: "case" 1;
+  overflow-x: clip; /* les livres et mots arrivent depuis l'extérieur de l'écran */
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { display: block; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.nowrap { white-space: nowrap; } /* « Charly-Richard » : pas de coupure au tiret */
+
+/* =========================================================
+   Boutons
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  font-size: var(--fs-s);
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+.btn--primary { background: var(--btn-primary); color: var(--btn-primary-content); }
+.btn--primary:hover { background: #3a2425; }
+.btn--outline { border: 1px solid var(--btn-primary); color: var(--typo-secondary); }
+.btn--outline:hover { background: var(--btn-primary); color: var(--btn-primary-content); }
+.btn--small { height: auto; letter-spacing: -0.01em; }
+
+/* =========================================================
+   Navbar
+   ========================================================= */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(var(--container), 100% - 2 * var(--page-pad));
+  margin-inline: auto;
+  padding-block: 17px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg-primary);
+  /* fond pleine largeur sans casser la largeur du conteneur */
+  box-shadow: 0 0 0 100vmax var(--bg-primary);
+  clip-path: inset(0 -100vmax);
+}
+.navbar__links {
+  display: flex;
+  gap: 12px;
+  width: 261px;
+  font-size: var(--fs-s);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.navbar__links a:hover { color: var(--typo-secondary); }
+
+/* Logo animé : logotype -> monogramme (classe .is-mono posée au scroll) */
+.ccr-logo {
+  --ccr-h: 24px;                       /* hauteur du logo */
+  --ccr-dur: 200ms;                    /* durée de la transition */
+  --ccr-ease: cubic-bezier(.65, 0, .35, 1);
+  display: block;
+  height: var(--ccr-h);
+  width: calc(var(--ccr-h) * 9.438);
+  color: var(--typo-primary);
+  transition: width var(--ccr-dur) var(--ccr-ease);
+}
+.ccr-logo.is-mono { width: calc(var(--ccr-h) * 0.835); }
+.ccr-logo__svg { display: block; height: 100%; width: auto; overflow: visible; }
+
+.ccr-logo .ccr-lower {
+  transition: opacity calc(var(--ccr-dur) * .6) var(--ccr-ease) calc(var(--ccr-dur) * .4);
+}
+.ccr-logo.is-mono .ccr-lower { opacity: 0; transition-delay: 0s; }
+
+.ccr-logo .ccr-cap {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition:
+    transform var(--ccr-dur) var(--ccr-ease),
+    opacity calc(var(--ccr-dur) / 2) linear;
+}
+/* capitales du logotype : glissent puis s'effacent */
+.ccr-logo .ccr-cap--logo { transition-delay: 0s, 0s; }
+.ccr-logo.is-mono .ccr-cap--logo {
+  transform: var(--to);
+  opacity: 0;
+  transition-delay: 0s, calc(var(--ccr-dur) / 2);
+}
+/* capitales du monogramme : partent de la place du logotype */
+.ccr-logo .ccr-cap--mono {
+  transform: var(--from);
+  opacity: 0;
+  transition-delay: 0s, calc(var(--ccr-dur) / 2);
+}
+.ccr-logo.is-mono .ccr-cap--mono {
+  transform: none;
+  opacity: 1;
+  transition-delay: 0s, 0s;
+}
+.navbar__right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 261px;
+}
+.navbar__clock { font-size: var(--fs-xs); line-height: 1.2; white-space: nowrap; }
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero,
+.keywords {
+  width: min(var(--container), 100% - 2 * var(--page-pad));
+  margin-inline: auto;
+}
+
+.hero__intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 64px;
+  min-height: 400px;
+  padding-block: 64px;
+}
+.hero__left,
+.hero__right {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+.hero__left { gap: 8px; }
+.hero__right { gap: 20px; padding-left: 64px; }
+
+.hero__eyebrow {
+  font-size: var(--fs-m);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.hero__title {
+  max-width: 567px;
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: var(--fs-4xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.hero__text {
+  color: var(--typo-secondary);
+  font-size: var(--fs-m);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Intro : masqué jusqu'au lancement de l'animation (évite un flash) */
+.js .navbar__links a,
+.js .navbar__logo,
+.js .navbar__right > *,
+.js .hero__eyebrow,
+.js .hero__title,
+.js .hero__text,
+.js .hero__ctas .btn { visibility: hidden; }
+
+/* =========================================================
+   Livres
+   --k : facteur d'échelle (calculé en JS) pour les petits écrans
+   ========================================================= */
+.books {
+  --k: 1;
+  --depth: calc(150px * var(--k)); /* épaisseur des livres (profondeur 3D) */
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: calc(24px * var(--k));
+  height: calc(652px * var(--k));
+}
+
+.book-slot {
+  position: relative;
+  flex: none;
+  width: calc(var(--w) * var(--k) * 1px);
+  height: calc(var(--h) * var(--k) * 1px);
+  transform-style: preserve-3d;
+  will-change: transform;
+  /* Point de vue face au livre, à hauteur de son sommet :
+     au repos le dessus et les flancs sont vus par la tranche → livre plat */
+  perspective: 900px;
+  perspective-origin: 50% 0%;
+}
+.js .book-slot { visibility: hidden; } /* évite un flash avant l'entrée */
+
+.book {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Volume du livre : séparé de .book car GSAP pilote la transform de .book */
+.book__body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;  /* pivote sur sa base, comme posé sur l'étagère */
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+
+/* Dos (face avant) */
+.book__spine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: #211213;
+  box-shadow: inset 0 0 0 1px rgba(255, 235, 210, .04);
+}
+/* Reflet : le haut du dos accroche la lumière quand il bascule vers nous */
+.book__spine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255, 240, 220, .1), rgba(255, 240, 220, 0) 40%);
+  opacity: 0;
+  transition: opacity .6s;
+  pointer-events: none;
+}
+
+/* Faces 3D : dessus (tranche des pages) et flancs (plats de couverture) */
+.book__face {
+  position: absolute;
+  backface-visibility: hidden;
+  pointer-events: none;
+  opacity: 0;                 /* volume révélé uniquement au survol */
+  transition: opacity .35s;
+}
+/* Chaque face part d'une arête du dos et se replie vers l'arrière, normale vers l'extérieur */
+.book__face--top {
+  top: calc(-1 * var(--depth));
+  left: 0;
+  right: 0;
+  height: var(--depth);
+  transform-origin: 50% 100%;
+  transform: rotateX(90deg);
+  /* plats de couverture à gauche/droite, mors à l'avant, bloc de pages au centre */
+  background:
+    linear-gradient(to top, #2b1c1d 0 5px, transparent 5px),
+    linear-gradient(to right, #2b1c1d 0 6px, transparent 6px calc(100% - 6px), #2b1c1d calc(100% - 6px)),
+    repeating-linear-gradient(to right, #efe5d3 0 1.5px, #ddd0b9 1.5px 2.5px),
+    #e8dcc6;
+}
+.book__face--left,
+.book__face--right {
+  top: 0;
+  bottom: 0;
+  width: var(--depth);
+  background: linear-gradient(to bottom, #2b1c1d, #1c0f10);
+}
+.book__face--left  { right: 100%; transform-origin: 100% 50%; transform: rotateY(-90deg); }
+.book__face--right { left: 100%;  transform-origin: 0 50%;    transform: rotateY(90deg); }
+
+/* Survol : le haut du livre bascule légèrement vers nous, comme tiré de la bibliothèque */
+.book:not(.is-chip):hover .book__body,
+.book:not(.is-chip):focus-visible .book__body {
+  transform: rotateX(-9deg) rotateY(-6deg);
+}
+.book:not(.is-chip):hover .book__face,
+.book:not(.is-chip):focus-visible .book__face { opacity: 1; transition-duration: .15s; }
+.book:not(.is-chip):hover .book__spine::after,
+.book:not(.is-chip):focus-visible .book__spine::after { opacity: 1; }
+.book.is-chip .book__spine::after { display: none; }
+
+.book__cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(10px * var(--k));
+  padding: calc(10px * var(--k));
+  background: linear-gradient(to left, #2b1c1d, #211213 50%, #2b1c1d);
+}
+
+.book__bands { display: flex; flex-direction: column; gap: calc(1.079px * var(--k)); flex: none; }
+.book__band { position: relative; display: block; width: calc(130px * var(--k)); height: calc(8.887px * var(--k)); }
+.book__band img { position: absolute; top: -7.05%; left: -0.39%; width: 100.78%; height: 114.1%; max-width: none; }
+
+.book__frame {
+  flex: 1 0 0;
+  min-height: 1px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: calc(32px * var(--k) - 1px) calc(8px * var(--k) - 1px) 0; /* bordure intérieure comme dans Figma */
+  border: 1px solid var(--typo-secondary);
+}
+.book__title {
+  flex: 1 0 0;
+  min-width: 1px;
+  color: #fff;
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: calc(var(--fs-l) * var(--k));
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  hyphens: manual;
+}
+
+/* Libellé du mot-clé, révélé pendant la transformation en chip */
+.book__label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px 5px;
+  font-size: var(--fs-s);
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.book[data-chip="accompagnement"] .book__label { color: var(--btn-primary-content); }
+.book[data-chip="transmission"]   .book__label { color: #fff; }
+.book[data-chip="conseil"]        .book__label { color: var(--btn-primary-content); }
+.book[data-chip="mediation"]      .book__label { color: var(--btn-primary-content); }
+.book[data-chip="confiance"]      .book__label { color: var(--typo-primary); }
+
+/* =========================================================
+   Section 2 — mots-clés
+   Positions Figma (--x, --y) rapportées au cadre 1372 × 1080
+   ========================================================= */
+.keywords {
+  position: relative;
+  height: 100vh;
+  min-height: 640px;
+}
+.keywords__list { position: absolute; inset: 0; }
+
+.chip {
+  position: absolute;
+  left: calc(var(--x) / 1372 * 100%);
+  top: calc(var(--y) / 1080 * 100%);
+  padding: 4px 8px 5px;
+  border-radius: var(--radius);
+  font-size: var(--fs-s);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.chip--target { visibility: hidden; } /* occupé par le livre transformé */
+
+.chip--dark  { background: #211213; color: var(--btn-primary-content); }
+.chip--gold  { background: #a97c47; color: #fff; }
+.chip--red   { background: #822d24; color: var(--btn-primary-content); }
+.chip--brown { background: #351600; color: var(--btn-primary-content); }
+.chip--sand  { background: #e5c9a3; color: var(--typo-primary); }
+.chip--ochre { background: #855921; color: #fff; }
+.chip--peach { background: #ebc296; color: var(--typo-primary); }
+
+.keywords__quote {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: var(--fs-4xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Sortie au scroll (JS) : rétrécit vers le centre de la section puis se floute.
+   `scale` indépendant → ne touche ni la transform GSAP ni la lévitation
+   (!important : GSAP écrit `scale: none` en ligne sur les éléments qu'il anime) */
+.is-receding {
+  scale: var(--recede, 1) !important;
+  filter: blur(var(--blur, 0px));
+}
+.chip.is-receding,
+.book.is-receding { transform-origin: var(--ox, 50%) var(--oy, 50%); }
+
+/* Section 3 par-dessus la section 2 épinglée (JS) : démarre --hold écrans plus bas */
+.about.is-overlay {
+  margin-top: calc(var(--hold, 0) * 100vh);
+  z-index: 1;
+}
+
+/* Lévitation : propriétés `translate`/`rotate` indépendantes de la transform GSAP */
+@keyframes levitate {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50%      { translate: 0 var(--float-y, -6px); rotate: var(--float-r, .6deg); }
+}
+.chip:not(.chip--target),
+.book.is-floating .book__body {
+  animation: levitate var(--float-dur, 4s) ease-in-out var(--float-delay, 0s) infinite;
+}
+
+/* =========================================================
+   Section 3 — engagements (✓ / ✕) + histoire du cabinet
+   Cadre Figma : 1500 px de large.
+   Sans JS / mouvement réduit : mise en page statique Figma.
+   .is-pinned (JS, desktop) : scène épinglée plein écran, scénarisée au scroll.
+   ========================================================= */
+.about {
+  --k: 1;          /* échelle des livres (JS) */
+  --nav: 0px;      /* hauteur de la navbar (JS) */
+  --top: 0px;      /* haut du livre le plus grand dans la scène (JS) */
+  /* Décalage du milieu entre les deux livres par rapport au centre (livres à 72 et 86 px des bords) */
+  --mid-shift: calc((72 - 86) / 2 / 1500 * 100%);
+  position: relative;
+  background: #f5f5ec;
+}
+.about__stage {
+  position: relative;
+  max-width: 1500px;
+  margin-inline: auto;
+}
+
+/* Livres « Code du commerce » : réutilisent .book__cover de la section 1 */
+.about__book {
+  position: absolute;
+  z-index: 3;
+  width: calc(130px * var(--k));
+  height: calc(var(--h) * var(--k) * 1px);
+  border-radius: 9px;
+  overflow: hidden;
+  will-change: transform;
+}
+.about__book .book__cover { border-radius: inherit; }
+.about__book .book__title {
+  font-size: calc(20px * var(--k));
+  text-align: center;
+}
+.about__book--left  { left: calc(72 / 1500 * 100%); top: 49px; }
+.about__book--right { right: calc(86 / 1500 * 100%); top: 36.6px; }
+
+/* Comparatif */
+.compare {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 64px;
+  margin-top: 64px;
+  padding-block: 128px;
+}
+.compare__col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 64px;
+}
+.compare__col--yes { align-items: flex-end; }
+.compare__col--no  { align-items: flex-start; }
+.compare__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 380px;
+  max-width: 100%;
+  font-size: var(--fs-m);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #000;
+}
+.compare__icon { flex: none; width: 24px; height: 24px; }
+.compare__text { white-space: nowrap; }
+
+/* Traits : de chaque ligne vers le centre des deux colonnes */
+.compare__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.compare__lines path {
+  fill: none;
+  stroke: var(--typo-secondary);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.compare__lines circle { fill: var(--typo-primary); }
+
+/* Histoire */
+.about__story {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  left: var(--mid-shift); /* centré entre les livres */
+  width: 410px;
+  max-width: 100%;
+  margin-inline: auto;
+  padding-block: 200px 336px;
+  color: var(--typo-primary);
+  font-family: var(--font-primary);
+}
+.about__title {
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+  font-weight: 400;
+  font-size: var(--fs-m);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Signature manuscrite : tracée au scroll (JS) ; visible d'emblée sans JS / mouvement réduit */
+.about__signature {
+  display: block;
+  align-self: flex-end;
+  width: 220px;
+  max-width: 60%;
+  height: auto;
+  margin-top: 8px;
+  overflow: visible;
+  color: var(--typo-primary);
+}
+.about__signature path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Trait masqué au départ : tiret de longueur 1 (pathLength) décalé hors du tracé */
+.js .about__signature path { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; }
+
+/* Scène épinglée (desktop, animations actives) */
+.about.is-pinned .about__stage {
+  height: 100vh;
+  overflow: hidden;
+}
+.about.is-pinned .about__book--left  { top: calc(var(--top) + 12.5px * var(--k)); }
+.about.is-pinned .about__book--right { top: var(--top); }
+.about.is-pinned .compare {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--top) + 91px * var(--k));
+  padding-block: 0;
+}
+.about.is-pinned .about__story {
+  position: absolute;
+  left: calc(50% + var(--mid-shift));
+  top: calc(var(--nav) + (100vh - var(--nav)) / 2);
+  padding: 0;
+  translate: -50% -50%;
+  scale: var(--story-s, 1);
+}
+
+/* =========================================================
+   Section 4 — domaines d'intervention + expertises
+   ========================================================= */
+.domains {
+  width: min(var(--container), 100% - 2 * var(--page-pad));
+  margin-inline: auto;
+  padding-block: 128px;
+  background: var(--bg-primary);
+}
+
+.domains__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 32px;
+  text-align: center;
+}
+.domains__eyebrow {
+  margin-bottom: -8px; /* écart de 8px avec le titre (16px entre les autres blocs) */
+  font-size: var(--fs-s);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.domains__title {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: var(--fs-3xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.domains__lead {
+  max-width: 588px;
+  color: var(--typo-secondary);
+  font-size: var(--fs-m);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Cartes */
+.domains__cards {
+  display: flex;
+  gap: 24px;
+  padding-bottom: 64px;
+}
+.domain-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 0 0 410px;            /* carte repliée */
+  min-width: 0;
+  height: 615px;
+  padding: 32px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: var(--typo-light);
+  opacity: .5;
+  transition: flex-grow .6s cubic-bezier(.65, 0, .35, 1), opacity .4s;
+}
+.domain-card.is-active { flex-grow: 1; opacity: 1; } /* carte dépliée : 938px dans Figma */
+
+.domain-card__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.domain-card::before { /* voile noir 40 % */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, .4);
+}
+
+.domain-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.domain-card__title {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: var(--fs-2xl);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.domain-card__text {
+  max-width: 350px;
+  font-size: var(--fs-s);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Bouton : plein sur la carte active, contour sur la carte repliée */
+.domain-card__btn {
+  height: auto;
+  padding: 5px 6px;
+  border: 1px solid #f5f5f5;
+  color: var(--typo-light);
+}
+.domain-card.is-active .domain-card__btn { background: #f5f5f5; color: #000; }
+.domain-card__btn:hover,
+.domain-card.is-active .domain-card__btn:hover { background: var(--typo-light); color: var(--typo-primary); }
+
+/* Expertises */
+.domains__subtitle {
+  padding-bottom: 32px;
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: var(--fs-2xl);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.expertise {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: start;
+  padding-top: 16px;
+  border-top: .5px solid var(--stroke-secondary);
+  font-size: var(--fs-m);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.expertise__name { font-weight: 400; font-size: inherit; }
+
+/* Case illustration : 165.5 × 147.11 dans Figma, recadrage proportionnel */
+.expertise__art {
+  position: relative;
+  display: block;
+  aspect-ratio: 165.5 / 147.11;
+  overflow: hidden;
+}
+.expertise__art img {
+  position: absolute;
+  left: calc(var(--l) / 165.5 * 100%);
+  top: calc(var(--t) / 147.11 * 100%);
+  width: calc(var(--w) / 165.5 * 100%);
+  height: calc(var(--h) / 147.11 * 100%);
+  max-width: none;
+  object-fit: cover;
+}
+
+/* =========================================================
+   Section 5 — chiffres clés
+   Cadre Figma 1500 × 900 : grille 3 × 3 de cases 500 × 300,
+   4 cartes sombres en croix autour de la citation.
+   Les tailles internes des cartes suivent leur largeur (unités cqi : 1cqi = 5px à 500px).
+   ========================================================= */
+.stats { background: var(--bg-cream); }
+
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    ".    top    ."
+    "left quote  right"
+    ".    bottom .";
+  max-width: 1500px;
+  margin-inline: auto;
+}
+
+.stats__center {
+  grid-area: quote;
+  container-type: inline-size;
+  display: grid;
+  align-items: center;
+}
+.stats__quote {
+  grid-area: 1 / 1; /* les deux citations occupent la même place */
+  width: 100%;
+  color: var(--typo-primary);
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: min(var(--fs-3xl), 8.6cqi); /* 43px dans une case de 500px */
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+/* Citation de remplacement : révélée au scroll (JS) ; sans JS, seule la première est lue */
+.stats__quote--alt { visibility: hidden; }
+
+.stat--top    { grid-area: top; }
+.stat--left   { grid-area: left; }
+.stat--right  { grid-area: right; }
+.stat--bottom { grid-area: bottom; }
+
+.stat {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  aspect-ratio: 5 / 3;
+  padding-block: 16px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  color: #fff;
+}
+
+/* Frises : 4 motifs de 130px centrés, plus larges que la carte (rognés).
+   Même géométrie pour les frises dorées du bandeau d'étapes (page contact). */
+.stat__bands,
+.steps__bands {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 1.079px;
+}
+.stat__band,
+.steps__band { position: relative; display: block; flex: none; width: 130px; height: 8.887px; }
+.stat__band img,
+.steps__band img { position: absolute; top: -7.05%; left: -0.39%; width: 100.78%; height: 114.1%; max-width: none; }
+.stat__band--extra { display: none; } /* couvre les cartes plus larges que 523px (mobile) */
+
+/* Filigrane : 200px dans une carte de 500px, à 110px du bord gauche */
+.stat__watermark {
+  position: absolute;
+  top: 0;
+  left: 22%;
+  color: var(--typo-primary);
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: 40cqi;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.stat__body {
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 32px;
+}
+.stat__title {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: min(var(--fs-4xl), 10.8cqi); /* 54px dans une carte de 500px */
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stat__text {
+  color: var(--typo-secondary-inverse);
+  font-size: var(--fs-m);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* =========================================================
+   Section 6 — témoignages
+   Cadre Figma 1500 × 1256 : titre + grille 3 × 3 de cartes 225.33 × 280 (écarts 12 / 10).
+   .is-scatter (JS, desktop) : cartes en absolu à leur place dispersée (--sx / --sy du HTML),
+   la grille de départ est reconstituée par des transforms GSAP.
+   ========================================================= */
+.stories {
+  --cw: 225.333px;  /* carte */
+  --ch: 280px;
+  position: relative;
+  padding-block: 132px;
+  background: var(--bg-cream);
+}
+.stories__title {
+  color: var(--typo-primary);
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: var(--fs-4xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.stories__list {
+  display: grid;
+  grid-template-columns: repeat(3, var(--cw));
+  justify-content: center;
+  gap: 10px 12px;
+  width: min(var(--container), 100% - 2 * var(--page-pad));
+  margin: 24px auto 0;
+}
+
+/* Carte : couverture de livre (couleur, frises qui se croisent, cadre fin) */
+.story {
+  /* frises claires (cartes sombres) */
+  --b1: url("../assets/story-band-light-1.svg");
+  --b2: url("../assets/story-band-light-2.svg");
+  --b3: url("../assets/story-band-light-3.svg");
+  --b4: url("../assets/story-band-light-4.svg");
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--cw);
+  min-height: var(--ch);
+  padding: 19px 22px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--story-bg);
+  color: var(--typo-light);
+}
+.story--dark  { --story-bg: var(--bg-secondary); }
+.story--gold  { --story-bg: #a97c47; }
+.story--red   { --story-bg: #822d24; }
+.story--peach {
+  --story-bg: #ebc296;
+  --story-stroke: var(--bg-secondary);
+  --b1: url("../assets/story-band-dark-1.svg");
+  --b2: url("../assets/story-band-dark-2.svg");
+  --b3: url("../assets/story-band-dark-3.svg");
+  --b4: url("../assets/story-band-dark-4.svg");
+  /* Figma : texte clair (#f5f5ec), illisible sur ce fond → texte foncé */
+  color: var(--typo-primary);
+}
+
+/* Frises : 2 rangées horizontales + 2 verticales (rangées pivotées de 90°).
+   Chaque rangée = 4 motifs de 78.32 × 5.35 espacés de 0.65 ; le SVG déborde de 0.31 / 0.38 px. */
+.story__bands {
+  position: absolute;
+  pointer-events: none;
+}
+.story__bands::before,
+.story__bands::after {
+  content: "";
+  position: absolute;
+  width: 315.852px;
+  height: 6.109px;
+  background:
+    var(--b1) 0 0 / 78.933px 6.109px no-repeat,
+    var(--b2) 78.973px 0 / 78.933px 6.109px no-repeat,
+    var(--b3) 157.946px 0 / 78.933px 6.109px no-repeat,
+    var(--b4) 236.919px 0 / 78.933px 6.109px no-repeat;
+}
+.story__bands::before { top: -0.378px; }
+.story__bands::after  { bottom: -0.378px; }
+.story__bands--h { top: 8px; bottom: 8.292px; left: -44.953px; width: 315.241px; }
+.story__bands--h::before,
+.story__bands--h::after { left: -0.305px; }
+.story__bands--v {
+  top: 50%;
+  left: 50%;
+  width: 305.238px;
+  height: 203.708px;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.story__bands--v::before,
+.story__bands--v::after { left: -5.305px; } /* rangée de 315.24 centrée sur 305.24 */
+
+.story__frame {
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 4px;
+  border: 1px solid var(--story-stroke, rgba(227, 203, 168, .3));
+  font-size: var(--fs-s);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.story__author { text-align: right; }
+
+/* Dispersion (desktop, JS) */
+.stories.is-scatter .stories__list {
+  position: relative;
+  display: block;
+}
+.stories.is-scatter .story {
+  position: absolute;
+  left: calc((100% - var(--cw)) * var(--sx));
+  top: calc(var(--sy) * 1px);
+  will-change: transform;
+}
+@media (max-width: 1199px) {
+  .stories.is-scatter .story {
+    left: calc((100% - var(--cw)) * var(--sx-n));
+    top: calc(var(--sy-n) * 1px);
+  }
+}
+
+@media (max-width: 991px) {
+  .stories { padding-block: 96px; }
+}
+@media (max-width: 767px) {
+  .stories__list { grid-template-columns: repeat(2, var(--cw)); }
+}
+@media (max-width: 600px) {
+  .stories { padding-block: 72px; }
+}
+@media (max-width: 520px) {
+  .stories__list { grid-template-columns: var(--cw); }
+}
+
+/* =========================================================
+   Section 7 — CTA (formulaire de contact)
+   Cadre Figma 1500 × 500 : fond texturé + voile noir 40 %,
+   contenu de 1048px centré (texte + champs 624 | message 400).
+   ========================================================= */
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: clip; /* fond agrandi à l'apparition (JS) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 500px;
+  padding-block: 64px;
+  background: var(--typo-primary); /* le temps que l'image charge */
+  color: var(--typo-light);
+}
+.cta__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.cta__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: min(1048px, 100% - 2 * var(--page-pad));
+}
+.cta__title {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: var(--fs-3xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.cta__form {
+  display: grid;
+  grid-template-columns: minmax(0, 624fr) minmax(0, 400fr);
+  gap: 24px;
+  font-size: var(--fs-m);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.cta__main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.cta__text { color: #fff; }
+.cta__fields {
+  position: relative; /* libellés masqués */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 300px));
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column; /* e-mail, nom | entreprise, téléphone */
+  gap: 24px;
+}
+
+.cta__input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--typo-light);
+  border-radius: 0;
+  background: transparent;
+  color: var(--typo-light);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: center;
+  transition: border-color .25s;
+}
+.cta__input::placeholder { color: var(--typo-tertiary-inverse); opacity: 1; }
+.cta__input:hover { border-color: var(--btn-primary-content); }
+.cta__input:focus-visible {
+  outline: 1px solid var(--btn-primary-content);
+  outline-offset: 2px;
+}
+
+/* Message + bouton : le bouton déborde sous la colonne (hors centrage, comme dans Figma) */
+.cta__side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.cta__message {
+  flex: 1;
+  min-height: 186px;
+  padding: 12px;
+  text-align: left;
+  resize: none;
+}
+.cta__submit {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  height: auto;
+  padding: 8px 12px;
+  border-radius: 0;
+  border: 0;
+  background: var(--typo-light);
+  color: var(--typo-primary);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.cta__submit:hover { background: var(--btn-primary-content); }
+.cta__submit:focus-visible {
+  outline: 1px solid var(--typo-light);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1199px) {
+  .cta__text br { display: none; } /* coupure Figma : seulement à pleine largeur */
+}
+@media (max-width: 991px) {
+  .cta { min-height: 0; padding-block: 96px; }
+  .cta__form { grid-template-columns: minmax(0, 1fr); }
+  .cta__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cta__submit { position: static; align-self: flex-end; margin-top: 8px; }
+}
+@media (max-width: 600px) {
+  .cta { padding-block: 72px; }
+  .cta__fields {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    gap: 16px;
+  }
+}
+
+/* =========================================================
+   Section 8 — FAQ
+   Cadre Figma 1500 × 1024 : titre centré (1048px) + liste de 800px,
+   chaque question séparée par un filet sous la réponse.
+   Accordéon <details> replié par défaut (hors Figma) : icône + / − à droite.
+   ========================================================= */
+.faq {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 128px var(--page-pad);
+  background: var(--bg-primary);
+}
+.faq__title {
+  width: min(1048px, 100%);
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: var(--fs-3xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.faq__list { width: min(800px, 100%); }
+/* Espacements Figma (16 / question / 8 / réponse / 16) répartis pour que
+   l'item fermé garde 16px sous la question : 8 dans le summary + 8 sur l'item */
+.faq__item {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--typo-primary);
+  line-height: 1.2;
+}
+.faq__question {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0 8px;
+  font-size: var(--fs-m);
+  letter-spacing: -0.01em;
+  list-style: none;
+  cursor: pointer;
+  transition: color .25s;
+}
+.faq__question::-webkit-details-marker { display: none; }
+@media (hover: hover) {
+  .faq__question:hover { color: var(--typo-secondary); } /* pas sur tactile : resterait grisé après le tap */
+}
+.faq__question:focus-visible {
+  outline: 1px solid var(--typo-primary);
+  outline-offset: 4px;
+}
+
+/* + qui devient − : le trait vertical pivote à l'horizontale */
+.faq__icon {
+  position: relative;
+  flex: none;
+  width: 11px;
+  height: 1.2em; /* hauteur d'une ligne : centré sur la 1re ligne de la question */
+}
+.faq__icon::before,
+.faq__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  margin-top: -0.5px;
+  background: currentColor;
+}
+.faq__icon::after {
+  transform: rotate(90deg);
+  transition: transform .4s cubic-bezier(.65, 0, .35, 1);
+}
+.faq__item[open]:not(.is-closing) .faq__icon::after { transform: rotate(0deg); }
+
+/* Réponse : aucun espacement sur l'enveloppe, pour pouvoir animer sa hauteur jusqu'à 0 (JS) */
+.faq__answer { overflow: hidden; }
+.faq__answer p {
+  padding-bottom: 8px;
+  color: var(--typo-secondary);
+  font-size: var(--fs-s);
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 991px) {
+  .faq { padding-block: 96px; }
+}
+@media (max-width: 600px) {
+  .faq { padding-block: 72px; }
+}
+
+/* =========================================================
+   Page contact
+   Cadre Figma 1500 × 972 : grille 2 × 686 sur 909px de haut.
+   Gauche : photo + voile dégradé, coordonnées en bas.
+   Droite (marges 64) : accroche, formulaire à filets, puis bandeau d'étapes
+   (896px) qui déborde du conteneur jusqu'au bord droit de l'écran, rogné.
+   ========================================================= */
+.contact {
+  --contact-pad-x: 64px;
+  --contact-pad-y: 64px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(var(--container), 100% - 2 * var(--page-pad));
+  min-height: 909px;
+  margin-inline: auto;
+}
+
+/* Visuel */
+.contact__visual {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px 24px;
+  border-radius: 4px;
+  background: var(--typo-primary); /* le temps que l'image charge */
+  color: #fff;
+}
+.contact__visual-img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.contact__visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.3));
+}
+.contact__address {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-primary);
+  font-style: normal;
+  font-weight: 500;
+  font-size: var(--fs-l);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-align: center;
+  overflow-wrap: anywhere; /* adresse e-mail sur petit écran */
+}
+.contact__address a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color .25s;
+}
+.contact__address a:hover { text-decoration-color: currentColor; }
+.contact__address a:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
+
+/* Colonne formulaire */
+.contact__main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  min-width: 0;
+  padding: var(--contact-pad-y) var(--contact-pad-x);
+}
+.contact__intro {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: var(--fs-l);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* bouton calé à droite */
+  gap: 24px;
+  width: 100%;
+  padding-bottom: 64px;
+  font-size: var(--fs-s);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+/* Figma : 24px entre Prénom et Nom, 32px sur les autres lignes — harmonisé à 32 */
+.contact__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+  width: 100%;
+}
+.contact__field { position: relative; } /* libellé masqué */
+.contact__field--full { grid-column: 1 / -1; }
+
+.contact__input {
+  display: block;
+  width: 100%;
+  height: 26px; /* texte 17 + 8 + filet */
+  padding: 0 0 8px;
+  border: 0;
+  border-bottom: 1px solid var(--stroke-secondary);
+  border-radius: 0;
+  background: transparent;
+  color: var(--typo-primary);
+  font: inherit;
+  letter-spacing: inherit;
+  transition: border-color .25s, box-shadow .25s;
+}
+.contact__input::placeholder { color: var(--typo-tertiary); opacity: 1; }
+.contact__input:hover { border-color: var(--typo-secondary); }
+.contact__input:focus-visible {
+  outline: none;
+  border-color: var(--typo-primary);
+  box-shadow: 0 1px 0 var(--typo-primary); /* filet épaissi à 2px */
+}
+
+/* Listes : sans flèche native ; chevron discret (absent de la maquette) pour signaler le menu */
+.contact__select {
+  appearance: none;
+  padding-right: 20px;
+  cursor: pointer;
+}
+.contact__select:has(option[value=""]:checked) { color: var(--typo-tertiary); }
+.contact__select option { color: var(--typo-primary); }
+.contact__field--select::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid var(--typo-tertiary);
+  border-bottom: 1px solid var(--typo-tertiary);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.contact__message {
+  height: 128px;
+  resize: none;
+}
+
+.contact__submit {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+.contact__submit:focus-visible {
+  outline: 1px solid var(--btn-primary);
+  outline-offset: 2px;
+}
+
+/* Étapes
+   --bleed : marge droite de la colonne + écart entre le conteneur et le bord de l'écran
+   (à 1500px : 64 + 64 → 686px visibles, comme dans Figma ; à 1920px le bandeau tient en entier). */
+.steps {
+  --bleed: calc(var(--contact-pad-x) + max((100vw - var(--container)) / 2, var(--page-pad)));
+  position: relative;
+  flex: none;
+  width: max-content;
+  max-width: calc(100% + var(--bleed));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: 4px;
+  background: var(--typo-primary);
+  color: var(--typo-light);
+}
+.steps::-webkit-scrollbar { display: none; }
+/* Rogné par le bord de l'écran (JS) : coins droits, comme coupés */
+.steps.is-scrollable { border-radius: 4px 0 0 4px; cursor: grab; }
+.steps.is-dragging { cursor: grabbing; user-select: none; }
+.steps:focus-visible {
+  outline: 1px solid var(--typo-primary);
+  outline-offset: 2px;
+}
+
+.steps__track {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: max-content;
+  padding: 16px 24px;
+}
+/* Frises : 6 motifs dans Figma, rognés par le cadre ; un 7e comble la fin du bandeau
+   une fois défilé (ou à ≥ 1920px). Elles n'élargissent pas le bandeau : rognées à la largeur des étapes. */
+.steps__bands {
+  contain: inline-size;
+  overflow-x: clip;
+}
+.steps__list {
+  display: flex;
+  gap: 10px;
+}
+.steps__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.steps__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 184px;
+  font-size: var(--fs-s);
+  letter-spacing: -0.01em;
+}
+.steps__title {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: inherit;
+  line-height: 1.2;
+}
+.steps__text {
+  color: rgba(245, 245, 236, 0.6); /* typography/secondary sur ce bandeau (60 %) */
+  line-height: 1.1;
+}
+.steps__line {
+  flex: none;
+  width: 128px;
+  height: 20px;
+  pointer-events: none; /* pas de « glisser l'image » pendant le défilement à la souris */
+}
+
+/* Intro : masqué jusqu'au lancement de l'animation (évite un flash) */
+.js .contact__visual,
+.js .contact__intro,
+.js .contact__field,
+.js .contact__submit,
+.js .steps { visibility: hidden; }
+
+@media (max-width: 1199px) {
+  .contact { --contact-pad-x: 48px; }
+}
+@media (max-width: 991px) {
+  .contact {
+    --contact-pad-x: 0px;
+    --contact-pad-y: 64px;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .contact__visual { min-height: 480px; }
+  .contact__form { padding-bottom: 32px; }
+}
+@media (max-width: 600px) {
+  .contact { --contact-pad-y: 48px; }
+  .contact__visual { min-height: 400px; padding: 24px 16px; }
+  .contact__address { font-size: var(--fs-m); }
+  .contact__fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 991px) {
+  :root { --page-pad: 32px; --fs-4xl: 44px; }
+  .navbar__links { display: none; }
+  .navbar__right { width: auto; }
+  .hero__intro { grid-template-columns: 1fr; row-gap: 32px; min-height: 0; }
+  .hero__right { padding-left: 0; }
+
+  .about__book, .compare__lines { display: none; }
+  .compare { grid-template-columns: 1fr; row-gap: 48px; margin-top: 0; padding: 96px var(--page-pad) 0; }
+  .compare__col { padding-left: 0; }
+  .compare__col--yes { align-items: flex-start; }
+  .compare__item { width: auto; }
+  .compare__text { white-space: normal; }
+  .about__story { left: 0; padding: 96px var(--page-pad); width: auto; max-width: 474px; }
+
+  :root { --fs-3xl: 36px; --fs-2xl: 28px; }
+  .domains { padding-block: 96px; }
+  .domains__cards { flex-direction: column; gap: 16px; padding-bottom: 48px; }
+  .domain-card,
+  .domain-card.is-active { flex: none; height: auto; min-height: 420px; opacity: 1; }
+  .domain-card .domain-card__btn { background: #f5f5f5; color: #000; }
+  .expertise { grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) 120px; }
+
+  /* Chiffres clés : citation au-dessus, cartes en 2 × 2 (ordre de lecture du DOM) */
+  .stats__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "quote quote"
+      "top   left"
+      "right bottom";
+  }
+  .stats__center { padding: 96px var(--page-pad); }
+}
+
+@media (max-width: 600px) {
+  :root { --page-pad: 20px; --fs-4xl: 34px; }
+  .ccr-logo { --ccr-h: 18px; }
+  .navbar__clock { display: none; }
+  .keywords__quote { white-space: normal; width: 90%; }
+
+  :root { --fs-3xl: 30px; --fs-2xl: 24px; }
+  .domains { padding-block: 72px; }
+  .domain-card { min-height: 380px; padding: 24px; }
+  .domain-card__btn { white-space: normal; text-align: left; }
+  .expertise {
+    grid-template-columns: minmax(0, 1fr) 88px;
+    row-gap: 8px;
+    padding-bottom: 16px;
+    font-size: var(--fs-s);
+  }
+  .expertise__name { grid-column: 1; font-size: var(--fs-m); }
+  .expertise__text { grid-column: 1; color: var(--typo-secondary); }
+  .expertise__art { grid-column: 2; grid-row: 1 / span 2; }
+
+  .stats__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "quote" "top" "left" "right" "bottom";
+  }
+  .stats__center { padding-block: 72px; }
+  .stat__band--extra { display: block; }
+  .stat__body { padding-inline: 24px; }
+  .stat__text { font-size: var(--fs-s); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip, .book.is-floating .book__body { animation: none !important; }
+  .book__body, .book__spine::after, .book__face { transition: none; }
+  .domain-card { transition: none; }
+  .faq__icon::after { transition: none; }
+  .ccr-logo, .ccr-logo * { transition-duration: 0s !important; transition-delay: 0s !important; }
+  .js .about__signature path { stroke-dashoffset: 0; }
+}
