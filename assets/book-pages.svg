@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" preserveAspectRatio="none">
+  <!-- Tranche des pages : feuillets fins et irréguliers (stries verticales), en alpha -->
+  <filter id="pages" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="1.4 0.008" numOctaves="2" seed="21" stitchTiles="stitch" result="n"/>
+    <!-- sombre : alpha = (0,5 − n) × 1,15 ; clair : alpha = (n − 0,52) × 1,3 -->
+    <feColorMatrix in="n" type="matrix" result="dark"
+      values="0 0 0 0 0.45  0 0 0 0 0.34  0 0 0 0 0.24  -1.15 0 0 0 0.575"/>
+    <feColorMatrix in="n" type="matrix" result="light"
+      values="0 0 0 0 1  0 0 0 0 0.99  0 0 0 0 0.96  1.3 0 0 0 -0.676"/>
+    <feMerge><feMergeNode in="dark"/><feMergeNode in="light"/></feMerge>
+  </filter>
+  <rect width="240" height="240" filter="url(#pages)"/>
+</svg>

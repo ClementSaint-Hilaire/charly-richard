@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Toile de reliure (buckram) : fils de trame + fils de chaîne serrés + grain fin.
+       Sortie : mouchetures claires et sombres en alpha, à poser sur n'importe quelle teinte. -->
+  <filter id="cloth" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035 1.6" numOctaves="2" seed="4" stitchTiles="stitch" result="weft"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.6 0.035" numOctaves="2" seed="9" stitchTiles="stitch" result="warp"/>
+    <feComposite in="weft" in2="warp" operator="arithmetic" k2="0.5" k3="0.5" result="weave"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="15" stitchTiles="stitch" result="grain"/>
+    <feComposite in="weave" in2="grain" operator="arithmetic" k2="0.6" k3="0.4" result="n"/>
+    <!-- clair : alpha = (n − 0,55) × 1,1 ; sombre : alpha = (0,49 − n) × 1,9 -->
+    <feColorMatrix in="n" type="matrix" result="light"
+      values="0 0 0 0 1  0 0 0 0 0.93  0 0 0 0 0.85  1.1 0 0 0 -0.605"/>
+    <feColorMatrix in="n" type="matrix" result="dark"
+      values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.9 0 0 0 0.931"/>
+    <feMerge><feMergeNode in="dark"/><feMergeNode in="light"/></feMerge>
+  </filter>
+  <rect width="240" height="240" filter="url(#cloth)"/>
+</svg>
