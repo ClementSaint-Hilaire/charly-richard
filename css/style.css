@@ -1167,7 +1167,7 @@ img { display: block; }
 
 /* =========================================================
    Section 8 — FAQ
-   Cadre Figma 1500 × 1024 : titre centré (1048px) + liste de 800px,
+   Cadre Figma 1500 × 1024 : titre centré (1048px) + liste de 600px max,
    chaque question séparée par un filet sous la réponse.
    Accordéon <details> replié par défaut (hors Figma) : icône + / − à droite.
    ========================================================= */
@@ -1188,7 +1188,7 @@ img { display: block; }
   letter-spacing: -0.02em;
   text-align: center;
 }
-.faq__list { width: min(800px, 100%); }
+.faq__list { width: 100%; max-width: 600px; }
 /* Espacements Figma (16 / question / 8 / réponse / 16) répartis pour que
    l'item fermé garde 16px sous la question : 8 dans le summary + 8 sur l'item */
 .faq__item {
@@ -1283,6 +1283,7 @@ img { display: block; }
   flex-direction: column;
   justify-content: flex-end;
   padding: 32px 24px;
+  max-height: 100vh; /* l'image ne dépasse jamais la hauteur de l'écran */
   border-radius: 4px;
   background: var(--typo-primary); /* le temps que l'image charge */
   color: #fff;
