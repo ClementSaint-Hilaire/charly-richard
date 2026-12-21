@@ -2,6 +2,7 @@
    Cabinet Charly-Richard — navbar (toutes les pages)
    1. Horloge Paris
    2. Logo : logotype -> monogramme selon le sens du défilement
+   3. Hauteur de la navbar -> variable CSS --nav-h
    (IIFE : les scripts classiques partagent la portée globale)
    ========================================================= */
 (function () {
@@ -31,5 +32,16 @@
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+  }
+
+  /* ---------- 3. Hauteur de la navbar -> --nav-h ----------
+     (page contact : le bloc tient dans l'écran sous la navbar) */
+  const navbar = document.querySelector(".navbar");
+  if (navbar) {
+    const setNavH = () =>
+      document.documentElement.style.setProperty("--nav-h", `${navbar.getBoundingClientRect().height}px`);
+    setNavH();
+    if ("ResizeObserver" in window) new ResizeObserver(setNavH).observe(navbar);
+    else window.addEventListener("resize", setNavH);
   }
 })();

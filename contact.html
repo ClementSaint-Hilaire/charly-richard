@@ -125,6 +125,8 @@
               <option>Gestion et suivi de société</option>
               <option>Transmission patrimoniale</option>
               <option>Médiation et résolution de différends</option>
+              <option>Baux commerciaux</option>
+              <option>Private equity</option>
               <option>Autre demande</option>
             </select>
           </div>
@@ -174,9 +176,101 @@
     </div>
   </main>
 
+  <!-- Footer : révélé par-dessous la page (collant sous <main>) ; les livres, habillés
+       comme ceux du hero, défilent en boucle (motif de 5 livres répété par js/footer.js) -->
+  <footer class="footer" data-footer>
+    <div class="footer__shelf" aria-hidden="true">
+      <div class="footer__track" data-footer-track>
+        <div class="footer__books" data-footer-books>
+          <span class="footer__book" style="--w:109;--h:652"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:159;--h:549"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:133;--h:594"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:129;--h:533"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:144;--h:632"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+        </div>
+        <div class="footer__books" data-footer-books>
+          <span class="footer__book" style="--w:109;--h:652"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:159;--h:549"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:133;--h:594"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:129;--h:533"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:144;--h:632"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__brand">
+      <a href="index.html" class="footer__logo"><img src="assets/footer-logo.svg" width="1372" height="143" alt="Cabinet Charly-Richard — accueil"></a>
+      <nav class="footer__nav" aria-label="Plan du site">
+        <a href="#">Réalisation</a>
+        <a href="#">Hotellerie</a>
+        <a href="#">Plein air</a>
+        <a href="#">Le Cabinet</a>
+        <a href="#">Services</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__legal"><a href="#">Légal</a><span>©2026 Cabinet-Charly-Richard</span></p>
+      <p class="footer__credit"><a href="https://agence-orem.fr" target="_blank" rel="noopener">Branding &amp; site réalisé par l’agence Orem</a></p>
+    </div>
+  </footer>
+
+  <!-- Filtres de relief des livres (titres dorés, frises) : ombre interne + ombre portée -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <!-- Titre : lettres frappées en léger relief.
+           Reflet en haut à gauche et ombre interne en bas à droite (volume du trait),
+           ombre portée douce sur la toile. -->
+      <filter id="book-relief-text" x="-6%" y="-20%" width="118%" height="150%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="dropBlur"/>
+        <feOffset in="dropBlur" dx="0.7" dy="1.6" result="dropOff"/>
+        <feFlood flood-color="#0a0404" flood-opacity="0.85"/>
+        <feComposite in2="dropOff" operator="in" result="drop"/>
+
+        <feOffset in="SourceAlpha" dx="-0.6" dy="-1" result="shadeOff"/>
+        <feGaussianBlur in="shadeOff" stdDeviation="0.45" result="shadeBlur"/>
+        <feComposite in="SourceAlpha" in2="shadeBlur" operator="out" result="shadeMask"/>
+        <feFlood flood-color="#6e5a49" flood-opacity="0.75"/>
+        <feComposite in2="shadeMask" operator="in" result="innerShade"/>
+
+        <feOffset in="SourceAlpha" dx="0.4" dy="0.7" result="hiOff"/>
+        <feGaussianBlur in="hiOff" stdDeviation="0.35" result="hiBlur"/>
+        <feComposite in="SourceAlpha" in2="hiBlur" operator="out" result="hiMask"/>
+        <feFlood flood-color="#fffdf8" flood-opacity="1"/>
+        <feComposite in2="hiMask" operator="in" result="innerHi"/>
+
+        <feMerge>
+          <feMergeNode in="drop"/>
+          <feMergeNode in="SourceGraphic"/>
+          <feMergeNode in="innerShade"/>
+          <feMergeNode in="innerHi"/>
+        </feMerge>
+      </filter>
+
+      <!-- Frises : filets en relief (arête claire en haut, ombre portée en bas) -->
+      <filter id="book-relief-line" x="-4%" y="-80%" width="108%" height="260%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="0.55" result="dropBlur"/>
+        <feOffset in="dropBlur" dx="0.4" dy="1.1" result="dropOff"/>
+        <feFlood flood-color="#000" flood-opacity="0.9"/>
+        <feComposite in2="dropOff" operator="in" result="drop"/>
+
+        <feOffset in="SourceAlpha" dx="0" dy="0.6" result="hiOff"/>
+        <feComposite in="SourceAlpha" in2="hiOff" operator="out" result="hiMask"/>
+        <feFlood flood-color="#ffe9d2" flood-opacity="0.32"/>
+        <feComposite in2="hiMask" operator="in" result="innerHi"/>
+
+        <feMerge>
+          <feMergeNode in="drop"/>
+          <feMergeNode in="SourceGraphic"/>
+          <feMergeNode in="innerHi"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
   <script src="js/navbar.js"></script>
+  <script src="js/footer.js"></script>
   <script src="js/contact.js"></script>
 </body>
 </html>

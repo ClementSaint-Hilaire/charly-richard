@@ -14,12 +14,16 @@
   --stroke-secondary: rgba(63, 48, 49, 0.3);
   --btn-primary: #211213;
   --btn-primary-content: #e3cba8;
+  --btn-hover-shade: 6%;                        /* survol des boutons : fond éclairci / assombri de 6 % */
+  --bg-inverse: #211213;                        /* background/primary (mode sombre) : carte d'expertise survolée */
+  --elevation-secondary: 0 0 4px rgba(214, 213, 212, .5), 0 16px 40px 4px rgba(214, 213, 212, .5);
+  --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
 
   --font-primary: "Gambetta", Georgia, serif;
   --font-secondary: "Futura PT", "Jost", "Futura", system-ui, sans-serif;
 
   --fs-xs: 11px;
-  --fs-s: 15px;
+  --fs-s: 16px;
   --fs-m: 18px;
   --fs-l: 22px;
   --fs-2xl: 34px;
@@ -29,6 +33,7 @@
   --container: 1372px;
   --page-pad: 64px;
   --radius: 5px;
+  --nav-h: 65px; /* hauteur de la navbar, mesurée par js/navbar.js */
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -56,6 +61,16 @@ img { display: block; }
 /* Définitions SVG (filtres) : rendues mais invisibles — display:none désactiverait les filtres */
 .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
 
+/* La page passe devant le footer, collant en dessous (voir Footer) : fond opaque.
+   border-image prolonge le fond jusqu'aux bords de l'écran (main.contact est centré)
+   sans toucher à la mise en page ni rogner le contenu. */
+main {
+  position: relative;
+  z-index: 1;
+  background: var(--bg-primary);
+  border-image: linear-gradient(var(--bg-primary) 0 0) fill 0 / 0 / 0 100vmax;
+}
+
 /* =========================================================
    Boutons
    ========================================================= */
@@ -71,10 +86,12 @@ img { display: block; }
   white-space: nowrap;
   transition: background-color .25s, color .25s, border-color .25s;
 }
+/* Survol des boutons : le fond garde sa couleur, à peine éclairci (fond sombre)
+   ou assombri (fond clair, contour) de --btn-hover-shade. */
 .btn--primary { background: var(--btn-primary); color: var(--btn-primary-content); }
-.btn--primary:hover { background: #3a2425; }
+.btn--primary:hover { background: color-mix(in srgb, var(--btn-primary), #fff var(--btn-hover-shade)); }
 .btn--outline { border: 1px solid var(--btn-primary); color: var(--typo-secondary); }
-.btn--outline:hover { background: var(--btn-primary); color: var(--btn-primary-content); }
+.btn--outline:hover { background: color-mix(in srgb, var(--btn-primary) var(--btn-hover-shade), transparent); }
 .btn--small { height: auto; letter-spacing: -0.01em; }
 
 /* =========================================================
@@ -880,8 +897,11 @@ img { display: block; }
   color: var(--typo-light);
 }
 .domain-card.is-active .domain-card__btn { background: #f5f5f5; color: #000; }
-.domain-card__btn:hover,
-.domain-card.is-active .domain-card__btn:hover { background: var(--typo-light); color: var(--typo-primary); }
+.domain-card__btn:hover { background: color-mix(in srgb, #f5f5f5 calc(2 * var(--btn-hover-shade)), transparent); }
+.domain-card.is-active .domain-card__btn:hover {
+  border-color: color-mix(in srgb, #f5f5f5, #000 var(--btn-hover-shade));
+  background: color-mix(in srgb, #f5f5f5, #000 var(--btn-hover-shade));
+}
 
 /* Expertises */
 .domains__subtitle {
@@ -893,6 +913,9 @@ img { display: block; }
   letter-spacing: -0.01em;
 }
 
+.expertises { position: relative; isolation: isolate; }
+.expertises__list { position: relative; }
+
 .expertise {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 1fr);
@@ -903,8 +926,14 @@ img { display: block; }
   font-size: var(--fs-m);
   line-height: 1.2;
   letter-spacing: -0.01em;
+  transition: border-color .4s;
 }
 .expertise__name { font-weight: 400; font-size: inherit; }
+
+/* Lien et calques du survol : seulement avec une souris, sur grand écran (voir plus bas) */
+.expertise__cta,
+.expertises__card,
+.expertises__lens { display: none; }
 
 /* Case illustration : 165.5 × 147.11 dans Figma, recadrage proportionnel */
 .expertise__art {
@@ -921,6 +950,79 @@ img { display: block; }
   height: calc(var(--h) / 147.11 * 100%);
   max-width: none;
   object-fit: cover;
+}
+
+/* Survol d'une expertise (Figma « Component 1 ») : carte sombre, lien « Prendre rendez-vous »
+   en bas du texte.
+   - La carte déborde de la ligne de --hover-out de chaque côté (marge négative) : textes et
+     illustrations restent exactement à leur place, la carte s'ouvre autour d'eux.
+   - Une seule carte (.expertises__card) glisse d'une ligne à l'autre au lieu d'apparaître
+     et de disparaître sur chaque ligne (js/main.js).
+   - Le texte clair et les illustrations blanches sont une copie de la liste (.expertises__lens)
+     découpée à la forme de la carte : la couleur bascule exactement au bord de la carte,
+     même pendant le glissement.
+   - Le lien garde sa place même invisible : la ligne ne change pas de hauteur au survol. */
+@media (hover: hover) and (pointer: fine) and (min-width: 992px) {
+  .expertises { --hover-out: 24px; } /* débord de la carte (padding horizontal de la carte Figma) */
+  .expertise__body {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+  }
+
+  .expertise__cta {
+    display: block;
+    align-self: flex-start;
+    font-size: var(--fs-m);
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
+    opacity: 0;
+    translate: 0 6px;
+    transition: opacity .25s, translate .7s var(--ease-out-expo);
+  }
+  .expertise.is-active .expertise__cta { translate: 0 0; }
+  /* Le lien n'est visible que dans la carte (copie claire) : le vrai lien, invisible, reçoit clics et focus */
+  .expertises__lens .is-active .expertise__cta { opacity: 1; transition-delay: .08s; }
+
+  /* Filets de la ligne survolée et de la suivante : effacés pour ne pas dépasser des coins arrondis */
+  .expertises__list > .is-active,
+  .expertises__list > .is-active + .expertise { border-top-color: transparent; }
+
+  .expertises__card {
+    display: block;
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 1;
+    height: 0;
+    margin-inline: calc(-1 * var(--hover-out));
+    border-radius: 9px;
+    background: var(--bg-inverse);
+    box-shadow: var(--elevation-secondary);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    will-change: transform, height, opacity;
+  }
+  .expertises__lens {
+    display: block;
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 2;
+    margin-inline: calc(-1 * var(--hover-out)); /* même débord que la carte, */
+    padding-inline: var(--hover-out);           /* contenu aligné sur la vraie liste */
+    color: var(--typo-light);
+    clip-path: inset(50%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; /* les clics passent au lien de la vraie liste, sous la carte */
+  }
+  .expertises__lens .expertise { border-top-color: transparent; }
+  .expertises__lens img { filter: brightness(0) invert(1); } /* illustration en blanc, à pleine résolution */
+  .expertises__lens .is-focused .expertise__cta { outline: 1px solid currentColor; outline-offset: 3px; }
 }
 
 /* =========================================================
@@ -1145,7 +1247,6 @@ img { display: block; }
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
-.story__author { text-align: right; }
 
 /* Dispersion (desktop, JS) */
 .stories.is-scatter .stories__list {
@@ -1249,8 +1350,8 @@ img { display: block; }
   text-align: center;
 }
 .cta__button:hover {
-  border-color: var(--btn-primary-content);
-  background: var(--btn-primary-content);
+  border-color: color-mix(in srgb, #f5f5f5, #000 var(--btn-hover-shade));
+  background: color-mix(in srgb, #f5f5f5, #000 var(--btn-hover-shade));
 }
 .cta__button:focus-visible {
   outline: 1px solid var(--typo-light);
@@ -1370,7 +1471,6 @@ img { display: block; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   width: min(var(--container), 100% - 2 * var(--page-pad));
-  min-height: 909px;
   margin-inline: auto;
 }
 
@@ -1383,7 +1483,6 @@ img { display: block; }
   flex-direction: column;
   justify-content: flex-end;
   padding: 32px 24px;
-  max-height: 100vh; /* l'image ne dépasse jamais la hauteur de l'écran */
   border-radius: 4px;
   background: var(--typo-primary); /* le temps que l'image charge */
   color: #fff;
@@ -1602,6 +1701,31 @@ img { display: block; }
 .js .contact__submit,
 .js .steps { visibility: hidden; }
 
+/* Deux colonnes : le bloc tient dans l'écran sous la navbar, sans dépasser les 909px de Figma.
+   --fit vaut 1px sur un écran de 972px (cadre Figma) et descend à 0 vers 745px :
+   les marges se resserrent, puis le message prend la hauteur qui reste (56px au moins).
+   Écran trop bas même ainsi : le bloc s'allonge plutôt que de rogner le formulaire. */
+@media (min-width: 992px) {
+  .contact {
+    --avail: calc(100svh - var(--nav-h));
+    --fit: clamp(0px, (var(--avail) - 680px) / 227, 1px);
+    --contact-pad-y: calc(24px + 40 * var(--fit));
+    min-height: min(909px, var(--avail));
+  }
+  .contact__main { gap: calc(16px + 16 * var(--fit)); }
+  .contact__form {
+    flex-grow: 1;
+    gap: calc(16px + 8 * var(--fit));
+    padding-bottom: calc(16px + 48 * var(--fit));
+  }
+  .contact__fields {
+    flex-grow: 1;
+    grid-template-rows: repeat(4, auto) 1fr; /* 4 lignes de 2 champs, puis le message */
+    row-gap: calc(16px + 8 * var(--fit));
+  }
+  .contact__message { height: 100%; min-height: 56px; }
+}
+
 @media (max-width: 1199px) {
   .contact { --contact-pad-x: 48px; }
 }
@@ -1610,7 +1734,6 @@ img { display: block; }
     --contact-pad-x: 0px;
     --contact-pad-y: 64px;
     grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
   }
   .contact__visual { min-height: 480px; }
   .contact__form { padding-bottom: 32px; }
@@ -1620,6 +1743,127 @@ img { display: block; }
   .contact__visual { min-height: 400px; padding: 24px 16px; }
   .contact__address { font-size: var(--fs-m); }
   .contact__fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* =========================================================
+   Footer (toutes les pages)
+   Cadre Figma 1500 × 726 : bibliothèque de 652px (20px sous le haut, livres alignés
+   en bas), logotype de 1372px + menu centrés par-dessus, barre légale de 50px.
+   - Livres : couverture des livres du hero (.book__cover), sans titre. Le motif de
+     5 livres est répété pour couvrir l'écran et défile en boucle (js/footer.js :
+     --k, --start, copies du motif).
+   - Révélé par-dessous la page : collant en bas de l'écran, derrière <main>
+     (.is-reveal, posé par js/footer.js quand le footer tient dans l'écran).
+   ========================================================= */
+.footer {
+  --k: 1;                              /* échelle des livres (JS) */
+  --period: calc(794px * var(--k));    /* motif de 5 livres + écart vers le suivant */
+  --footer-muted: rgba(245, 245, 236, .6); /* typography/secondary sur fond sombre */
+  position: relative;
+  overflow: clip;
+  padding-top: calc(20px * var(--k));
+  background: #170a0a;
+  color: var(--typo-light);
+}
+.footer.is-reveal { position: sticky; bottom: 0; }
+
+/* Bibliothèque */
+.footer__shelf {
+  position: relative;
+  height: calc(652px * var(--k));
+}
+.footer__track {
+  position: absolute;
+  bottom: 0;
+  /* 1er livre à 96px à gauche du conteneur de 1372 (Figma) ; recalé par le JS */
+  left: var(--start, calc(50% - 782px * var(--k)));
+  display: flex;
+  align-items: flex-end;
+  gap: calc(24px * var(--k));
+}
+.footer__books {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: calc(24px * var(--k));
+}
+.footer__book {
+  position: relative;
+  flex: none;
+  width: calc(var(--w) * var(--k) * 1px);
+  height: calc(var(--h) * var(--k) * 1px);
+  border-radius: calc(9px * var(--k));
+  overflow: hidden; /* frises de 130px rognées sur les livres plus étroits */
+}
+
+/* Défilement : décalage d'un motif, puis la boucle reprend sur un motif identique */
+@keyframes footer-roll {
+  to { transform: translateX(calc(-1 * var(--period))); }
+}
+.footer.is-rolling .footer__track {
+  animation: footer-roll 40s linear infinite;
+  will-change: transform; /* calque composité : frises et reliefs ne sont pas redessinés */
+}
+.footer.is-paused .footer__track { animation-play-state: paused; } /* caché sous la page */
+
+/* Logotype + menu, centrés sur la hauteur des livres */
+.footer__brand {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: min(var(--container), 100% - 2 * var(--page-pad));
+  height: calc(652px * var(--k));
+}
+.footer__logo { display: block; width: 100%; margin-top: 24px; }
+.footer__logo img { width: 100%; height: auto; }
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 32px;
+  font-size: var(--fs-m);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.footer__nav a { transition: color .25s; }
+.footer__nav a:hover { color: var(--footer-muted); }
+
+/* Barre légale */
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  width: min(var(--container), 100% - 2 * var(--page-pad));
+  margin: 4px auto 0;
+  padding-block: 16px;
+  color: var(--footer-muted);
+  font-size: 16px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.footer__legal { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.footer__legal a {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+.footer__bottom a { transition: color .25s; }
+.footer__bottom a:hover { color: var(--typo-light); }
+.footer a:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .footer__brand { gap: 16px; }
+  .footer__bottom { flex-direction: column; text-align: center; }
+  .footer__legal { justify-content: center; }
 }
 
 /* =========================================================
@@ -1676,7 +1920,8 @@ img { display: block; }
     font-size: var(--fs-s);
   }
   .expertise__name { grid-column: 1; font-size: var(--fs-m); }
-  .expertise__text { grid-column: 1; color: var(--typo-secondary); }
+  .expertise__body { grid-column: 1; }
+  .expertise__text { color: var(--typo-secondary); }
   .expertise__art { grid-column: 2; grid-row: 1 / span 2; }
 
   .stats__grid {
@@ -1693,7 +1938,9 @@ img { display: block; }
   .chip, .book.is-floating .book__body { animation: none !important; }
   .book, .book-slot::before, .book__body, .book__spine::after, .book__face { transition: none; }
   .domain-card { transition: none; }
+  .expertise, .expertise__cta { transition: none !important; }
   .faq__icon::after { transition: none; }
+  .footer__track { animation: none !important; }
   .ccr-logo, .ccr-logo * { transition-duration: 0s !important; transition-delay: 0s !important; }
   .js .about__signature path { stroke-dashoffset: 0; }
 }

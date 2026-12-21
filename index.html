@@ -300,39 +300,77 @@
 
       <h3 class="domains__subtitle">Un accompagnement à chaque étape <br>de la vie de votre entreprise.</h3>
 
-      <!-- Illustrations : cadrage Figma (--l, --t, --w, --h en px) dans une case de 165.5 × 147.11 -->
-      <ul class="expertises">
-        <li class="expertise">
-          <h4 class="expertise__name">Cession et acquisition</h4>
-          <p class="expertise__text">Nous vous accompagnons dans l’achat ou la vente de votre entreprise, du conseil préalable à la rédaction des actes, en veillant à la cohérence juridique et fiscale de l’opération.</p>
-          <span class="expertise__art" aria-hidden="true"><img src="assets/expertise-cession.webp" alt="" loading="lazy" style="--l:-7.62;--t:0;--w:179.837;--h:147.466"></span>
-        </li>
-        <li class="expertise">
-          <h4 class="expertise__name">Droit des sociétés</h4>
-          <p class="expertise__text">Constitution de sociétés, structuration de groupes, pactes d’associés, opérations sur le capital et suivi juridique courant. Nous accompagnons votre entreprise tout au long de son développement.</p>
-          <span class="expertise__art" aria-hidden="true"><img src="assets/expertise-societes.webp" alt="" loading="lazy" style="--l:-6.917;--t:0;--w:179.334;--h:147.11"></span>
-        </li>
-        <li class="expertise">
-          <h4 class="expertise__name">Fiscalité et patrimoine</h4>
-          <p class="expertise__text">Nous étudions votre situation dans sa globalité afin d’identifier les solutions juridiques et fiscales adaptées à vos intérêts professionnels et patrimoniaux.</p>
-          <span class="expertise__art" aria-hidden="true"><img src="assets/expertise-fiscalite.webp" alt="" loading="lazy" style="--l:-31.95;--t:-20.63;--w:229.21;--h:188.024"></span>
-        </li>
-        <li class="expertise">
-          <h4 class="expertise__name">Droit des contrats et de l’exploitation</h4>
-          <p class="expertise__text">Nous vous conseillons dans la rédaction de vos contrats, la gestion de vos relations commerciales et la compréhension des obligations réglementaires propres à votre activité.</p>
-          <span class="expertise__art" aria-hidden="true"><img src="assets/expertise-contrats.webp" alt="" loading="lazy" style="--l:-26.88;--t:-16.37;--w:219.231;--h:179.838"></span>
-        </li>
-        <li class="expertise">
-          <h4 class="expertise__name">Prévention et résolution des différends</h4>
-          <p class="expertise__text">Nous privilégions le dialogue et la recherche de solutions amiables lorsque la situation le permet, afin de préserver vos intérêts et la pérennité de vos relations professionnelles.</p>
-          <span class="expertise__art" aria-hidden="true"><img src="assets/expertise-differends.webp" alt="" loading="lazy" style="--l:10.87;--t:13.89;--w:144.253;--h:118.331"></span>
-        </li>
-        <li class="expertise">
-          <h4 class="expertise__name">Transmission d’entreprise</h4>
-          <p class="expertise__text">Nous vous accompagnons dans la préparation et la structuration de votre transmission, qu’elle s’inscrive dans un cadre familial ou dans un projet de cession à un tiers.</p>
-          <span class="expertise__art" aria-hidden="true"><img src="assets/expertise-transmission.webp" alt="" loading="lazy" style="--l:-7.27;--t:0;--w:179.804;--h:147.495"></span>
-        </li>
-      </ul>
+      <!-- Expertises. Illustrations : cadrage Figma (--l, --t, --w, --h en px) dans une case de 165.5 × 147.11.
+           Survol (souris, ≥ 992px) : une carte sombre glisse d'une ligne à l'autre ; js/main.js
+           ajoute la carte et une copie claire de la liste, visible seulement à travers la carte. -->
+      <div class="expertises" data-expertises>
+        <ul class="expertises__list">
+          <li class="expertise">
+            <h4 class="expertise__name">Cession et acquisition</h4>
+            <div class="expertise__body">
+              <p class="expertise__text">Nous vous accompagnons dans l’achat ou la vente de votre entreprise, du conseil préalable à la rédaction des actes, en veillant à la cohérence juridique et fiscale de l’opération.</p>
+              <a href="contact.html" class="expertise__cta">Prendre rendez-vous <span aria-hidden="true">→</span></a>
+            </div>
+            <span class="expertise__art" aria-hidden="true"><img src="assets/expertise-cession.webp" alt="" loading="lazy" style="--l:-7.62;--t:0;--w:179.837;--h:147.466"></span>
+          </li>
+          <li class="expertise">
+            <h4 class="expertise__name">Droit des sociétés</h4>
+            <div class="expertise__body">
+              <p class="expertise__text">Constitution de sociétés, structuration de groupes, pactes d’associés, opérations sur le capital et suivi juridique courant. Nous accompagnons votre entreprise tout au long de son développement.</p>
+              <a href="contact.html" class="expertise__cta">Prendre rendez-vous <span aria-hidden="true">→</span></a>
+            </div>
+            <span class="expertise__art" aria-hidden="true"><img src="assets/expertise-societes.webp" alt="" loading="lazy" style="--l:-6.917;--t:0;--w:179.334;--h:147.11"></span>
+          </li>
+          <li class="expertise">
+            <h4 class="expertise__name">Fiscalité et patrimoine</h4>
+            <div class="expertise__body">
+              <p class="expertise__text">Nous étudions votre situation dans sa globalité afin d’identifier les solutions juridiques et fiscales adaptées à vos intérêts professionnels et patrimoniaux.</p>
+              <a href="contact.html" class="expertise__cta">Prendre rendez-vous <span aria-hidden="true">→</span></a>
+            </div>
+            <span class="expertise__art" aria-hidden="true"><img src="assets/expertise-fiscalite.webp" alt="" loading="lazy" style="--l:-31.95;--t:-20.63;--w:229.21;--h:188.024"></span>
+          </li>
+          <li class="expertise">
+            <h4 class="expertise__name">Droit des contrats et de l’exploitation</h4>
+            <div class="expertise__body">
+              <p class="expertise__text">Nous vous conseillons dans la rédaction de vos contrats, la gestion de vos relations commerciales et la compréhension des obligations réglementaires propres à votre activité.</p>
+              <a href="contact.html" class="expertise__cta">Prendre rendez-vous <span aria-hidden="true">→</span></a>
+            </div>
+            <span class="expertise__art" aria-hidden="true"><img src="assets/expertise-contrats.webp" alt="" loading="lazy" style="--l:-26.88;--t:-16.37;--w:219.231;--h:179.838"></span>
+          </li>
+          <li class="expertise">
+            <h4 class="expertise__name">Prévention et résolution des différends</h4>
+            <div class="expertise__body">
+              <p class="expertise__text">Nous privilégions le dialogue et la recherche de solutions amiables lorsque la situation le permet, afin de préserver vos intérêts et la pérennité de vos relations professionnelles.</p>
+              <a href="contact.html" class="expertise__cta">Prendre rendez-vous <span aria-hidden="true">→</span></a>
+            </div>
+            <span class="expertise__art" aria-hidden="true"><img src="assets/expertise-differends.webp" alt="" loading="lazy" style="--l:10.87;--t:13.89;--w:144.253;--h:118.331"></span>
+          </li>
+          <li class="expertise">
+            <h4 class="expertise__name">Transmission d’entreprise</h4>
+            <div class="expertise__body">
+              <p class="expertise__text">Nous vous accompagnons dans la préparation et la structuration de votre transmission, qu’elle s’inscrive dans un cadre familial ou dans un projet de cession à un tiers.</p>
+              <a href="contact.html" class="expertise__cta">Prendre rendez-vous <span aria-hidden="true">→</span></a>
+            </div>
+            <span class="expertise__art" aria-hidden="true"><img src="assets/expertise-transmission.webp" alt="" loading="lazy" style="--l:-7.27;--t:0;--w:179.804;--h:147.495"></span>
+          </li>
+          <li class="expertise">
+            <h4 class="expertise__name">Baux commerciaux</h4>
+            <div class="expertise__body">
+              <p class="expertise__text">Nous vous accompagnons dans la négociation, la rédaction et le renouvellement de vos baux commerciaux, en veillant à préserver vos intérêts et la pérennité de votre exploitation.</p>
+              <a href="contact.html" class="expertise__cta">Prendre rendez-vous <span aria-hidden="true">→</span></a>
+            </div>
+            <span class="expertise__art" aria-hidden="true"><img src="assets/expertise-baux.webp" alt="" loading="lazy" style="--l:-19.99;--t:-10.78;--w:205.697;--h:168.671"></span>
+          </li>
+          <li class="expertise">
+            <h4 class="expertise__name">Private equity</h4>
+            <div class="expertise__body">
+              <p class="expertise__text">Nous accompagnons les investisseurs et les dirigeants dans leurs opérations d’investissement en capital, de la structuration juridique et fiscale à la prise de participation et à la sortie du capital.</p>
+              <a href="contact.html" class="expertise__cta">Prendre rendez-vous <span aria-hidden="true">→</span></a>
+            </div>
+            <span class="expertise__art" aria-hidden="true"><img src="assets/expertise-private-equity.webp" alt="" loading="lazy" style="--l:-27.29;--t:-16.44;--w:219.713;--h:180.164"></span>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <!-- Section 5 — chiffres clés : 4 cartes en croix autour de la citation.
@@ -400,7 +438,6 @@
           <span class="story__bands story__bands--h" aria-hidden="true"></span>
           <figure class="story__frame">
             <blockquote class="story__quote"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat</p></blockquote>
-            <figcaption class="story__author">Nom du client</figcaption>
           </figure>
         </li>
         <li class="story story--gold" style="--sx:.31;--sy:50;--sx-n:.5;--sy-n:60">
@@ -408,7 +445,6 @@
           <span class="story__bands story__bands--h" aria-hidden="true"></span>
           <figure class="story__frame">
             <blockquote class="story__quote"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat</p></blockquote>
-            <figcaption class="story__author">Nom du client</figcaption>
           </figure>
         </li>
         <li class="story story--red" style="--sx:1;--sy:-140;--sx-n:1;--sy-n:0">
@@ -416,7 +452,6 @@
           <span class="story__bands story__bands--h" aria-hidden="true"></span>
           <figure class="story__frame">
             <blockquote class="story__quote"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat</p></blockquote>
-            <figcaption class="story__author">Nom du client</figcaption>
           </figure>
         </li>
         <li class="story story--gold" style="--sx:.02;--sy:300;--sx-n:.03;--sy-n:330">
@@ -424,7 +459,6 @@
           <span class="story__bands story__bands--h" aria-hidden="true"></span>
           <figure class="story__frame">
             <blockquote class="story__quote"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat</p></blockquote>
-            <figcaption class="story__author">Nom du client</figcaption>
           </figure>
         </li>
         <li class="story story--dark" style="--sx:.66;--sy:20;--sx-n:.52;--sy-n:380">
@@ -432,7 +466,6 @@
           <span class="story__bands story__bands--h" aria-hidden="true"></span>
           <figure class="story__frame">
             <blockquote class="story__quote"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat</p></blockquote>
-            <figcaption class="story__author">Nom du client</figcaption>
           </figure>
         </li>
         <li class="story story--peach" style="--sx:1;--sy:380;--sx-n:.97;--sy-n:310">
@@ -440,7 +473,6 @@
           <span class="story__bands story__bands--h" aria-hidden="true"></span>
           <figure class="story__frame">
             <blockquote class="story__quote"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat</p></blockquote>
-            <figcaption class="story__author">Nom du client</figcaption>
           </figure>
         </li>
         <li class="story story--peach" style="--sx:.17;--sy:700;--sx-n:0;--sy-n:650">
@@ -448,7 +480,6 @@
           <span class="story__bands story__bands--h" aria-hidden="true"></span>
           <figure class="story__frame">
             <blockquote class="story__quote"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat</p></blockquote>
-            <figcaption class="story__author">Nom du client</figcaption>
           </figure>
         </li>
         <li class="story story--red" style="--sx:.5;--sy:440;--sx-n:.48;--sy-n:700">
@@ -456,7 +487,6 @@
           <span class="story__bands story__bands--h" aria-hidden="true"></span>
           <figure class="story__frame">
             <blockquote class="story__quote"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat</p></blockquote>
-            <figcaption class="story__author">Nom du client</figcaption>
           </figure>
         </li>
         <li class="story story--gold" style="--sx:.8;--sy:800;--sx-n:1;--sy-n:630">
@@ -464,7 +494,6 @@
           <span class="story__bands story__bands--h" aria-hidden="true"></span>
           <figure class="story__frame">
             <blockquote class="story__quote"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat</p></blockquote>
-            <figcaption class="story__author">Nom du client</figcaption>
           </figure>
         </li>
       </ul>
@@ -519,6 +548,44 @@
     </section>
 
   </main>
+
+  <!-- Footer : révélé par-dessous la page (collant sous <main>) ; les livres, habillés
+       comme ceux du hero, défilent en boucle (motif de 5 livres répété par js/footer.js) -->
+  <footer class="footer" data-footer>
+    <div class="footer__shelf" aria-hidden="true">
+      <div class="footer__track" data-footer-track>
+        <div class="footer__books" data-footer-books>
+          <span class="footer__book" style="--w:109;--h:652"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:159;--h:549"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:133;--h:594"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:129;--h:533"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:144;--h:632"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+        </div>
+        <div class="footer__books" data-footer-books>
+          <span class="footer__book" style="--w:109;--h:652"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:159;--h:549"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:133;--h:594"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:129;--h:533"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:144;--h:632"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__brand">
+      <a href="index.html" class="footer__logo"><img src="assets/footer-logo.svg" width="1372" height="143" alt="Cabinet Charly-Richard — accueil"></a>
+      <nav class="footer__nav" aria-label="Plan du site">
+        <a href="#">Réalisation</a>
+        <a href="#">Hotellerie</a>
+        <a href="#">Plein air</a>
+        <a href="#">Le Cabinet</a>
+        <a href="#">Services</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__legal"><a href="#">Légal</a><span>©2026 Cabinet-Charly-Richard</span></p>
+      <p class="footer__credit"><a href="https://agence-orem.fr" target="_blank" rel="noopener">Branding &amp; site réalisé par l’agence Orem</a></p>
+    </div>
+  </footer>
 
   <!-- Filtres de relief des livres (titres dorés, frises) : ombre interne + ombre portée -->
   <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
@@ -577,6 +644,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
   <script src="js/navbar.js"></script>
+  <script src="js/footer.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
