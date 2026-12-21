@@ -632,55 +632,66 @@ img { display: block; }
 .about__book--left  { left: calc(72 / 1500 * 100%); top: 49px; }
 .about__book--right { right: calc(86 / 1500 * 100%); top: 36.6px; }
 
-/* Comparatif */
+/* Comparatif « Sans / Avec le Cabinet » : deux colonnes de 400 px (800 px au total).
+   Marges latérales = place des livres + 32 px : le tableau se resserre entre eux
+   sur les écrans étroits (les libellés passent alors sur deux lignes). */
 .compare {
+  --rows: 8; /* lignes par colonne */
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 64px;
+  grid-template-columns: repeat(2, minmax(0, 400px));
+  justify-content: center;
   margin-top: 64px;
   padding-block: 128px;
+  padding-inline:
+    calc(72 / 1500 * 100% + 130px * var(--k) + 32px)
+    calc(86 / 1500 * 100% + 130px * var(--k) + 32px);
 }
-.compare__col {
+.compare__col,
+.compare__list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-left: 64px;
 }
-.compare__col--yes { align-items: flex-end; }
-.compare__col--no  { align-items: flex-start; }
+/* Lignes alignées d'une colonne à l'autre, même quand un libellé passe sur deux lignes */
+@supports (grid-template-rows: subgrid) {
+  .compare { grid-template-rows: auto repeat(var(--rows), auto); }
+  .compare__col,
+  .compare__list { display: grid; grid-template-rows: subgrid; }
+  .compare__col  { grid-row: 1 / -1; }
+  .compare__list { grid-row: 2 / -1; }
+}
+.compare__title {
+  margin-bottom: 25px;
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: var(--fs-l);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--typo-primary);
+}
 .compare__item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 380px;
-  max-width: 100%;
+  padding: 12px 24px 12px 0;
   font-size: var(--fs-m);
   line-height: 1.2;
   letter-spacing: -0.01em;
-  color: #000;
+  color: var(--typo-primary);
+}
+.compare__col--without .compare__item { color: var(--typo-secondary); }
+/* Filet bas : continu d'une colonne à l'autre ; --draw (JS) le trace de gauche à droite */
+.compare__item::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--stroke-secondary);
+  transform: scaleX(var(--draw, 1));
+  transform-origin: left;
 }
 .compare__icon { flex: none; width: 24px; height: 24px; }
-.compare__text { white-space: nowrap; }
-
-/* Traits : de chaque ligne vers le centre des deux colonnes */
-.compare__lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.compare__lines path {
-  fill: none;
-  stroke: var(--typo-secondary);
-  stroke-width: 1;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-.compare__lines circle { fill: var(--typo-primary); }
 
 /* Histoire */
 .about__story {
@@ -741,11 +752,12 @@ img { display: block; }
 }
 .about.is-pinned .about__book--left  { top: calc(var(--top) + 12.5px * var(--k)); }
 .about.is-pinned .about__book--right { top: var(--top); }
+/* Comparatif centré verticalement sous la navbar, comme les livres */
 .about.is-pinned .compare {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(var(--top) + 91px * var(--k));
+  inset: var(--nav) 0 0;
+  align-content: center;
+  margin: 0;
   padding-block: 0;
 }
 .about.is-pinned .about__story {
@@ -1167,19 +1179,17 @@ img { display: block; }
 }
 
 /* =========================================================
-   Section 7 — CTA (formulaire de contact)
-   Cadre Figma 1500 × 500 : fond texturé + voile noir 40 %,
-   contenu de 1048px centré (texte + champs 624 | message 400).
+   Section 7 — CTA
+   Cadre Figma 1500 × 334 : fond texturé + voile noir 40 %,
+   grille de 800px centrée (titre 384 | texte + bouton 384, écart 32).
    ========================================================= */
 .cta {
   position: relative;
   isolation: isolate;
   overflow: clip; /* fond agrandi à l'apparition (JS) */
   display: flex;
-  align-items: center;
   justify-content: center;
-  min-height: 500px;
-  padding-block: 64px;
+  padding-block: 98px;
   background: var(--typo-primary); /* le temps que l'image charge */
   color: var(--typo-light);
 }
@@ -1200,10 +1210,11 @@ img { display: block; }
 }
 
 .cta__inner {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 32px;
-  width: min(1048px, 100% - 2 * var(--page-pad));
+  width: min(800px, 100% - 2 * var(--page-pad));
 }
 .cta__title {
   font-family: var(--font-primary);
@@ -1213,99 +1224,45 @@ img { display: block; }
   letter-spacing: -0.02em;
 }
 
-.cta__form {
-  display: grid;
-  grid-template-columns: minmax(0, 624fr) minmax(0, 400fr);
-  gap: 24px;
+.cta__content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
   font-size: var(--fs-m);
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
-.cta__main {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-}
 .cta__text { color: #fff; }
-.cta__fields {
-  position: relative; /* libellés masqués */
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 300px));
-  grid-template-rows: repeat(2, auto);
-  grid-auto-flow: column; /* e-mail, nom | entreprise, téléphone */
-  gap: 24px;
-}
 
-.cta__input {
+/* Bouton clair pleine largeur (buttons/primary/default sur fond sombre) */
+.cta__button {
   width: 100%;
+  height: auto;
   padding: 8px 12px;
   border: 1px solid var(--typo-light);
   border-radius: 0;
-  background: transparent;
-  color: var(--typo-light);
-  font: inherit;
-  letter-spacing: inherit;
-  text-align: center;
-  transition: border-color .25s;
-}
-.cta__input::placeholder { color: var(--typo-tertiary-inverse); opacity: 1; }
-.cta__input:hover { border-color: var(--btn-primary-content); }
-.cta__input:focus-visible {
-  outline: 1px solid var(--btn-primary-content);
-  outline-offset: 2px;
-}
-
-/* Message + bouton : le bouton déborde sous la colonne (hors centrage, comme dans Figma) */
-.cta__side {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-.cta__message {
-  flex: 1;
-  min-height: 186px;
-  padding: 12px;
-  text-align: left;
-  resize: none;
-}
-.cta__submit {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  height: auto;
-  padding: 8px 12px;
-  border-radius: 0;
-  border: 0;
-  background: var(--typo-light);
+  background: #f5f5f5;
   color: var(--typo-primary);
-  font: inherit;
+  font-size: inherit;
   letter-spacing: inherit;
-  cursor: pointer;
+  white-space: normal;
+  text-align: center;
 }
-.cta__submit:hover { background: var(--btn-primary-content); }
-.cta__submit:focus-visible {
+.cta__button:hover {
+  border-color: var(--btn-primary-content);
+  background: var(--btn-primary-content);
+}
+.cta__button:focus-visible {
   outline: 1px solid var(--typo-light);
   outline-offset: 2px;
 }
 
-@media (max-width: 1199px) {
-  .cta__text br { display: none; } /* coupure Figma : seulement à pleine largeur */
-}
-@media (max-width: 991px) {
-  .cta { min-height: 0; padding-block: 96px; }
-  .cta__form { grid-template-columns: minmax(0, 1fr); }
-  .cta__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cta__submit { position: static; align-self: flex-end; margin-top: 8px; }
+@media (max-width: 767px) {
+  .cta__inner { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   .cta { padding-block: 72px; }
-  .cta__fields {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    grid-auto-flow: row;
-    gap: 16px;
-  }
+  .cta__content { gap: 24px; }
 }
 
 /* =========================================================
@@ -1675,12 +1632,12 @@ img { display: block; }
   .hero__intro { grid-template-columns: 1fr; row-gap: 32px; min-height: 0; }
   .hero__right { padding-left: 0; }
 
-  .about__book, .compare__lines { display: none; }
-  .compare { grid-template-columns: 1fr; row-gap: 48px; margin-top: 0; padding: 96px var(--page-pad) 0; }
-  .compare__col { padding-left: 0; }
-  .compare__col--yes { align-items: flex-start; }
-  .compare__item { width: auto; }
-  .compare__text { white-space: normal; }
+  .about__book { display: none; }
+  /* Comparatif : « Sans » puis « Avec », l'un sous l'autre */
+  .compare { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 48px; margin-top: 0; padding: 96px var(--page-pad) 0; }
+  .compare__col,
+  .compare__list { display: flex; grid-row: auto; }
+  .compare__item { padding-right: 0; }
   .about__story { left: 0; padding: 96px var(--page-pad); width: auto; max-width: 474px; }
 
   :root { --fs-3xl: 36px; --fs-2xl: 28px; }

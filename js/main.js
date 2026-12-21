@@ -333,59 +333,14 @@ function heroIntro() {
 /* ---------- 7. Logo : voir js/navbar.js ---------- */
 
 /* ---------- 8. Section 3 : livres, comparatif, histoire ----------
-   a. Les deux livres montent depuis le bas de l'écran
-   b. Scène épinglée : les traits relient chaque ✓ / ✕ au centre des deux colonnes
+   a. Les deux livres montent depuis le bas de l'écran, le comparatif apparaît
+   b. Scène épinglée : les filets du comparatif se tracent, ligne après ligne,
+      d'un seul trait de « Sans » à « Avec »
    c. Les livres se referment au centre (le comparatif s'efface)
    d. Ils se rouvrent et l'histoire du cabinet apparaît par derrière,
       découpée exactement entre leurs bords intérieurs */
 const about = document.querySelector("[data-about]");
 const navbar = document.querySelector(".navbar");
-
-// Position d'un élément par rapport à un ancêtre, sans les transforms
-function relOffset(el, ancestor) {
-  let x = 0, y = 0;
-  for (let n = el; n && n !== ancestor; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
-  return { x, y };
-}
-
-// Traits courbes : départ horizontal depuis chaque ligne, arrivée au centre.
-// Les éléments SVG sont créés une fois puis seulement recalculés (cibles GSAP stables).
-const SVG_NS = "http://www.w3.org/2000/svg";
-function drawCompareLines() {
-  const compare = about.querySelector("[data-compare]");
-  const svg = about.querySelector("[data-compare-lines]");
-  const yes = [...compare.querySelectorAll(".compare__col--yes [data-compare-text]")];
-  const no = [...compare.querySelectorAll(".compare__col--no [data-compare-text]")];
-  if (!svg.childElementCount) {
-    [...yes, ...no].forEach(() => {
-      const path = document.createElementNS(SVG_NS, "path");
-      path.setAttribute("pathLength", "1");
-      svg.append(path);
-    });
-    const dot = document.createElementNS(SVG_NS, "circle");
-    dot.setAttribute("r", "3");
-    svg.append(dot);
-  }
-  const paths = [...svg.querySelectorAll("path")];
-  const dot = svg.querySelector("circle");
-
-  const GAP = 12;
-  const cx = compare.offsetWidth / 2;
-  const first = relOffset(yes[0], compare), last = relOffset(yes.at(-1), compare);
-  const cy = (first.y + last.y + yes.at(-1).offsetHeight) / 2;
-  const curve = (x0, y0) => {
-    const mx = (x0 + cx) / 2;
-    return `M${x0.toFixed(1)} ${y0.toFixed(1)} C${mx.toFixed(1)} ${y0.toFixed(1)} ${mx.toFixed(1)} ${cy.toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)}`;
-  };
-  const starts = [
-    ...yes.map((t) => { const o = relOffset(t, compare); return [o.x + t.offsetWidth + GAP, o.y + t.offsetHeight / 2]; }),
-    ...no.map((t) => { const o = relOffset(t, compare); return [o.x - GAP, o.y + t.offsetHeight / 2]; }),
-  ];
-  starts.forEach(([x, y], i) => paths[i].setAttribute("d", curve(x, y)));
-  dot.setAttribute("cx", cx.toFixed(1));
-  dot.setAttribute("cy", cy.toFixed(1));
-  return { paths, dot };
-}
 
 function setupAbout() {
   if (!about) return;
@@ -397,6 +352,14 @@ function setupAbout() {
   // Apparition : titre et texte forment un seul bloc (sans décalage), flou puis net
   const REVEAL_FROM = { autoAlpha: 0, filter: "blur(16px)" };
   const REVEAL_TO = { autoAlpha: 1, filter: "blur(0px)", duration: 1.3, ease: "power2.out" };
+  // … et il grandit de 0.6 à 1 : les deux éléments grandissent autour du même point, le centre
+  // du bloc, pour que l'ensemble grandisse d'un seul tenant (sans changer l'écart entre eux)
+  const blockOrigin = (i, el) => {
+    const [title, text] = storyParts;
+    const mid = (title.offsetTop + text.offsetTop + text.offsetHeight) / 2;
+    return `50% ${(mid - el.offsetTop).toFixed(1)}px`;
+  };
+  const GROW_FROM = { scale: 0.6, transformOrigin: blockOrigin };
   const [bookL, bookR] = about.querySelectorAll("[data-about-book]");
   // Signature : un trait continu à vitesse de plume régulière, puis le point du « i »
   // (pathLength = 1 : le tiret de longueur 1 glisse de hors-tracé à plein tracé ;
@@ -411,8 +374,13 @@ function setupAbout() {
     if (dot) t.fromTo(dot, from, { ...to, duration: duration * 0.08, ease: "none" }, "+=0.06");
     return t;
   };
-  const rowsYes = [...compare.querySelectorAll(".compare__col--yes .compare__item")];
-  const rowsNo = [...compare.querySelectorAll(".compare__col--no .compare__item")];
+  // Comparatif : les deux titres, puis les lignes par paires (ligne n de « Sans » ↔ ligne n de « Avec »)
+  const titles = [...compare.querySelectorAll(".compare__title")];
+  const rowsWithout = [...compare.querySelectorAll(".compare__col--without .compare__item")];
+  const rowsWith = [...compare.querySelectorAll(".compare__col--with .compare__item")];
+  const pairs = Array.from({ length: Math.max(rowsWithout.length, rowsWith.length) },
+    (_, i) => [rowsWithout[i], rowsWith[i]].filter(Boolean));
+  const rows = pairs.flat();
 
   const mm = gsap.matchMedia();
   mm.add("(min-width: 992px) and (prefers-reduced-motion: no-preference)", () => {
@@ -427,10 +395,8 @@ function setupAbout() {
       about.style.setProperty("--k", k.toFixed(4));
       about.style.setProperty("--top", `${nav + (avail - 652 * k) / 2}px`);
       about.style.setProperty("--story-s", Math.min(1, (avail - 48) / story.offsetHeight).toFixed(4));
-      drawCompareLines();
     };
     measure();
-    const lines = drawCompareLines();
 
     // Histoire : visible uniquement entre les bords intérieurs des livres
     const clipStory = () => {
@@ -461,14 +427,15 @@ function setupAbout() {
     const clipScene = () => { clipStory(); clipCompare(); };
 
     // État initial explicite (un .from() décalé ne masque que le premier élément en scrub)
-    gsap.set([...rowsYes, ...rowsNo], { autoAlpha: 0, y: 16 });
+    gsap.set([...titles, ...rows], { autoAlpha: 0, y: 16 });
+    gsap.set(rows, { "--draw": 0 }); // filets tracés en b.
 
     // a. Entrée : les livres montent depuis le bas (avant l'épinglage)
     const enter = gsap.timeline({
       scrollTrigger: { trigger: about, start: "top bottom", end: "top top", scrub: 0.8, invalidateOnRefresh: true },
     })
       .fromTo([bookL, bookR], { y: () => window.innerHeight * 0.9 }, { y: 0, ease: "power3.out", duration: 1, stagger: 0.12 }, 0)
-      .to([...rowsYes, ...rowsNo], { autoAlpha: 1, y: 0, ease: "power2.out", duration: 0.35, stagger: 0.025 }, 0.55);
+      .to([...titles, ...rows], { autoAlpha: 1, y: 0, ease: "power2.out", duration: 0.35, stagger: 0.025 }, 0.55);
 
     // b–d. Scène épinglée
     // Les livres se referment sur le milieu entre leurs bords intérieurs (là où est centrée l'histoire)
@@ -494,11 +461,15 @@ function setupAbout() {
       },
     });
 
-    // b. Les traits convergent vers le centre, puis le point de jonction apparaît
-    tl.fromTo(lines.paths, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1, ease: "power1.inOut", stagger: 0.04 }, 0)
-      .fromTo(lines.dot, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.25, ease: "back.out(3)" }, 1.2)
-      // pause de lecture
-      .to({}, { duration: 0.6 })
+    // b. Les filets se tracent ligne après ligne, d'un seul trait de « Sans » à « Avec » :
+    //    power1.in puis power1.out sur la même durée → vitesse continue à la jonction des colonnes
+    const DRAW = 0.45;
+    pairs.forEach((pair, i) => pair.forEach((row, j) => {
+      const ease = pair.length < 2 ? "power1.inOut" : j ? "power1.out" : "power1.in";
+      tl.fromTo(row, { "--draw": 0 }, { "--draw": 1, duration: DRAW, ease }, i * 0.08 + j * DRAW);
+    }));
+    // pause de lecture
+    tl.to({}, { duration: 0.6 })
       // c. Les livres se referment au centre, le comparatif s'efface sous eux
       .addLabel("close")
       .to(bookL, { x: closedX.L, duration: 1.1 }, "close")
@@ -510,6 +481,9 @@ function setupAbout() {
       .to([bookL, bookR], { x: 0, duration: 1.3, ease: "power3.inOut" }, "open")
       .fromTo(story, { y: 24 }, { y: 0, duration: 1.3, ease: "power3.out" }, "open")
       .fromTo(storyParts, REVEAL_FROM, REVEAL_TO, "open")
+      // le bloc grandit au rythme des livres qui s'écartent (même courbe), sinon il aurait
+      // presque fini de grandir avant d'être découvert
+      .fromTo(storyParts, GROW_FROM, { scale: 1, duration: 1.3, ease: "power3.inOut" }, "open")
       // e. Le texte posé, la signature se trace sous l'histoire
       .add(drawSignature(), "open+=0.9")
       // temps de lecture avant de libérer la scène
@@ -523,17 +497,18 @@ function setupAbout() {
       story.style.clipPath = "";
       compare.style.clipPath = "";
       enter.kill(); tl.kill();
-      gsap.set([bookL, bookR, compare, story, ...storyParts, ...rowsYes, ...rowsNo, ...lines.paths, lines.dot, ...sigPaths], { clearProps: "all" });
+      gsap.set([bookL, bookR, compare, story, ...storyParts, ...titles, ...rows, ...sigPaths], { clearProps: "all" });
     };
   });
 
-  // Petits écrans : le bloc titre + texte passe du flou au net quand il entre dans l'écran,
+  // Petits écrans : le bloc titre + texte passe du flou au net et grandit quand il entre dans l'écran,
   // puis la signature se trace au rythme du défilement
   mm.add("(max-width: 991px) and (prefers-reduced-motion: no-preference)", () => {
-    const t = gsap.fromTo(storyParts, REVEAL_FROM, {
+    const t = gsap.fromTo(storyParts, { ...REVEAL_FROM, ...GROW_FROM }, {
       ...REVEAL_TO,
+      scale: 1,
       duration: 0.9,
-      clearProps: "filter",
+      clearProps: "filter,transform",
       scrollTrigger: { trigger: story, start: "top 85%", once: true },
     });
     const sig = sigPaths.length ? drawSignature() : null;
@@ -545,14 +520,6 @@ function setupAbout() {
       sigTrigger?.kill(); sig?.kill();
       gsap.set([...storyParts, ...sigPaths], { clearProps: "all" });
     };
-  });
-
-  // Mouvement réduit (desktop) : traits dessinés, sans animation
-  mm.add("(min-width: 992px) and (prefers-reduced-motion: reduce)", () => {
-    drawCompareLines();
-    const redraw = () => drawCompareLines();
-    window.addEventListener("resize", redraw);
-    return () => window.removeEventListener("resize", redraw);
   });
 }
 
@@ -711,9 +678,9 @@ function setupReveals() {
     });
   }
 
-  // Petits écrans : lignes du comparatif (sur desktop, gérées par la scène épinglée)
+  // Petits écrans : titres et lignes du comparatif (sur desktop, gérés par la scène épinglée)
   gsap.matchMedia().add("(max-width: 991px)", () => {
-    const rows = gsap.utils.toArray(".compare__item");
+    const rows = gsap.utils.toArray(".compare__title, .compare__item");
     gsap.set(rows, { autoAlpha: 0, y: 16 });
     ScrollTrigger.batch(rows, {
       start: "top 90%",
@@ -722,14 +689,14 @@ function setupReveals() {
     });
   });
 
-  // Section 7 — CTA : le fond se resserre, le titre monte, puis le texte et les champs apparaissent
+  // Section 7 — CTA : le fond se resserre, le titre monte, puis le texte et le bouton apparaissent
   const cta = document.querySelector("[data-cta]");
   if (cta) {
     const split = splitLines(cta.querySelector(".cta__title"));
     gsap.timeline({ scrollTrigger: once(cta, "top 75%"), onComplete: () => split.revert() })
       .from(cta.querySelector(".cta__bg"), { scale: 1.08, duration: 1.6, ease: "power2.out" }, 0)
       .from(split.lines, { yPercent: 105, duration: 1.1, ease: "power4.out", stagger: 0.1 }, 0.1)
-      .from(cta.querySelectorAll(".cta__text, .cta__input, .cta__submit"), { ...fadeUp, y: 12, stagger: 0.05 }, 0.35);
+      .from(cta.querySelectorAll(".cta__text, .cta__button"), { ...fadeUp, y: 12, stagger: 0.08 }, 0.35);
   }
 
   // Section 8 — FAQ : le titre monte, puis les questions apparaissent par petits groupes

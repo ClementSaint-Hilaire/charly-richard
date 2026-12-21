@@ -23,7 +23,7 @@
       <a href="#">Plein air</a>
       <a href="#">Le Cabinet</a>
     </nav>
-    <a href="./" class="navbar__logo ccr-logo" aria-label="Cabinet Charly-Richard — accueil" data-logo>
+    <a href="index.html" class="navbar__logo ccr-logo" aria-label="Cabinet Charly-Richard — accueil" data-logo>
       <svg class="ccr-logo__svg" viewBox="0 0 453 48" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <clipPath id="ccr-clip-r"><rect x="290" y="-5" width="40.9" height="50"/></clipPath>
@@ -222,28 +222,34 @@
         </span>
       </div>
 
+        <!-- Comparatif : la ligne n de « Sans » répond à la ligne n de « Avec » -->
         <div class="compare" data-compare>
-          <svg class="compare__lines" aria-hidden="true" data-compare-lines></svg>
-          <ul class="compare__col compare__col--yes" aria-label="Ce que nous faisons">
-          <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text" data-compare-text>Suivi au-delà de la transaction</span></li>
-          <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text" data-compare-text>Coordination des parties prenantes</span></li>
-          <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text" data-compare-text>Vision juridique, fiscale et patrimoniale</span></li>
-          <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text" data-compare-text>Accompagnement de bout en bout</span></li>
-          <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text" data-compare-text>Prévention des litiges et dialogue</span></li>
-          <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text" data-compare-text>Expertise sectorielle historique</span></li>
-          <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text" data-compare-text>Relation directe et personnalisée</span></li>
-          <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text" data-compare-text>Continuité intergénérationnelle</span></li>
-          </ul>
-          <ul class="compare__col compare__col--no" aria-label="Ce que nous ne faisons pas">
-          <li class="compare__item"><span class="compare__text" data-compare-text>Suivi au-delà de la transaction</span><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""></li>
-          <li class="compare__item"><span class="compare__text" data-compare-text>Coordination des parties prenantes</span><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""></li>
-          <li class="compare__item"><span class="compare__text" data-compare-text>Vision juridique, fiscale et patrimoniale</span><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""></li>
-          <li class="compare__item"><span class="compare__text" data-compare-text>Accompagnement de bout en bout</span><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""></li>
-          <li class="compare__item"><span class="compare__text" data-compare-text>Prévention des litiges et dialogue</span><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""></li>
-          <li class="compare__item"><span class="compare__text" data-compare-text>Expertise sectorielle historique</span><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""></li>
-          <li class="compare__item"><span class="compare__text" data-compare-text>Relation directe et personnalisée</span><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""></li>
-          <li class="compare__item"><span class="compare__text" data-compare-text>Continuité intergénérationnelle</span><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""></li>
-          </ul>
+          <div class="compare__col compare__col--without">
+            <h2 class="compare__title" id="compare-without">Sans le Cabinet <span class="nowrap">Charly-Richard</span></h2>
+            <ul class="compare__list" aria-labelledby="compare-without">
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""><span class="compare__text">Intervention ponctuelle</span></li>
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""><span class="compare__text">Approche juridique généraliste</span></li>
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""><span class="compare__text">Expertises cloisonnées</span></li>
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""><span class="compare__text">Accompagnement limité à la signature</span></li>
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""><span class="compare__text">Relation plus impersonnelle</span></li>
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""><span class="compare__text">Approche principalement contentieuse</span></li>
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""><span class="compare__text">Interventions fragmentées</span></li>
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-cross.svg" width="24" height="24" alt=""><span class="compare__text">Relation essentiellement transactionnelle</span></li>
+            </ul>
+          </div>
+          <div class="compare__col compare__col--with">
+            <h2 class="compare__title" id="compare-with">Avec le Cabinet <span class="nowrap">Charly-Richard</span></h2>
+            <ul class="compare__list" aria-labelledby="compare-with">
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text">Accompagnement de bout en bout</span></li>
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text">Expertise sectorielle historique</span></li>
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text">Vision juridique, fiscale et patrimoniale</span></li>
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text">Suivi au-delà de la transaction</span></li>
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text">Relation directe et personnalisée</span></li>
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text">Prévention des litiges et dialogue</span></li>
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text">Coordination des parties prenantes</span></li>
+              <li class="compare__item"><img class="compare__icon" src="assets/icon-check.svg" width="24" height="24" alt=""><span class="compare__text">Continuité intergénérationnelle</span></li>
+            </ul>
+          </div>
         </div>
 
         <div class="about__story" data-about-story>
@@ -464,32 +470,15 @@
       </ul>
     </section>
 
-    <!-- Section 7 — CTA : formulaire de contact sur fond texturé.
-         TODO : brancher l'envoi du formulaire (attribut action) sur le service retenu. -->
+    <!-- Section 7 — CTA : titre à gauche, accroche et lien vers la page contact à droite, sur fond texturé. -->
     <section class="cta" aria-labelledby="cta-title" data-cta>
       <img class="cta__bg" src="assets/cta-bg.webp" width="1536" height="864" alt="" loading="lazy">
       <div class="cta__inner">
-        <h2 class="cta__title" id="cta-title">Chaque projet commence par un échange.</h2>
-        <form class="cta__form" action="#" method="post">
-          <div class="cta__main">
-            <p class="cta__text">Vous envisagez une acquisition, préparez une cession ou souhaitez être accompagné<br> dans le développement de votre entreprise&nbsp;?</p>
-            <div class="cta__fields">
-              <label class="visually-hidden" for="cta-email">Adresse e-mail (obligatoire)</label>
-              <input class="cta__input" id="cta-email" type="email" name="email" placeholder="email@exemple.com*" autocomplete="email" required>
-              <label class="visually-hidden" for="cta-name">Prénom et nom (obligatoire)</label>
-              <input class="cta__input" id="cta-name" type="text" name="name" placeholder="Prénom NOM*" autocomplete="name" required>
-              <label class="visually-hidden" for="cta-company">Entreprise</label>
-              <input class="cta__input" id="cta-company" type="text" name="company" placeholder="Entreprise" autocomplete="organization">
-              <label class="visually-hidden" for="cta-phone">Numéro de téléphone</label>
-              <input class="cta__input" id="cta-phone" type="tel" name="phone" placeholder="Numéro de téléphone" autocomplete="tel">
-            </div>
-          </div>
-          <div class="cta__side">
-            <label class="visually-hidden" for="cta-message">Votre message</label>
-            <textarea class="cta__input cta__message" id="cta-message" name="message" placeholder="Rédigez votre message ici"></textarea>
-            <button type="submit" class="btn cta__submit">Envoyer</button>
-          </div>
-        </form>
+        <h2 class="cta__title" id="cta-title">Chaque projet<br> commence par<br> un échange.</h2>
+        <div class="cta__content">
+          <p class="cta__text">Vous envisagez une acquisition, préparez une cession ou souhaitez être accompagné dans le développement de votre entreprise&nbsp;?</p>
+          <a href="contact.html" class="btn cta__button">Prendre contact maintenant</a>
+        </div>
       </div>
     </section>
 
