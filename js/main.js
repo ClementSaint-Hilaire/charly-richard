@@ -23,16 +23,22 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const booksRow = document.querySelector("[data-books]");
-const slots = [...booksRow.querySelectorAll(".book-slot")];
-const books = slots.map((s) => s.querySelector(".book"));
+const slots = [...booksRow.querySelectorAll(".book-slot")]; // tous les livres de l'étagère (entrée, échelle)
+const chipSlots = slots.filter((s) => !s.classList.contains("book-slot--deco")); // sans les livres d'habillage
+const books = chipSlots.map((s) => s.querySelector(".book")); // ceux qui deviennent les mots-clés
 const keywords = document.querySelector("[data-keywords]");
+// Livres d'habillage masqués quand la rangée ne tient plus (CSS) : on ne compte que les livres affichés
+const shownSlots = () => slots.filter((s) => getComputedStyle(s).display !== "none");
 
 /* ---------- 1. Horloge : voir js/navbar.js ---------- */
 
 /* ---------- 2. Échelle des livres ---------- */
-const ROW_WIDTH = 109 + 159 + 133 + 129 + 144 + 4 * 24; // largeur Figma de la bibliothèque
+const BOOK_GAP = 24; // écart Figma entre deux livres
 function scaleBooks() {
-  const k = Math.min(1, booksRow.clientWidth / ROW_WIDTH);
+  const shown = shownSlots();
+  // largeur Figma de la rangée affichée : somme des --w + écarts
+  const row = shown.reduce((w, s) => w + parseFloat(s.style.getPropertyValue("--w")), 0) + (shown.length - 1) * BOOK_GAP;
+  const k = Math.min(1, booksRow.clientWidth / row);
   booksRow.style.setProperty("--k", k.toFixed(4));
 }
 scaleBooks();
@@ -68,7 +74,7 @@ function bookEntrance() {
     const DELAY = 0.2;
 
     const vw = window.innerWidth;
-    const bodies = slots.map((slot, i) => {
+    const bodies = shownSlots().map((slot, i) => {
       const r = slot.getBoundingClientRect();
       return {
         slot,
@@ -170,7 +176,7 @@ function setupMorph() {
   });
 
   books.forEach((book, i) => {
-    const slot = slots[i];
+    const slot = chipSlots[i];
     const chip = keywords.querySelector(`[data-target="${book.dataset.chip}"]`);
     const color = getComputedStyle(chip).backgroundColor;
     const at = i * 0.06;
@@ -186,6 +192,20 @@ function setupMorph() {
       .to(spine, { borderRadius: 5, backgroundColor: color, duration: 1 }, at)
       .to(book.querySelector(".book__cover"), { opacity: 0, duration: 0.35, ease: "none" }, at + 0.05)
       .to(book.querySelector(".book__label"), { opacity: 1, duration: 0.3, ease: "none" }, at + 0.62);
+  });
+
+  // Livres d'habillage : pas de mot-clé, ils s'écartent de part et d'autre jusqu'à sortir de l'écran.
+  // Variable --slide → propriété `translate` du slot (ombre comprise), indépendante de la transform de l'entrée.
+  slots.filter((s) => !chipSlots.includes(s)).forEach((slot) => {
+    const toLeft = slots.indexOf(slot) < slots.indexOf(chipSlots[0]);
+    tl.fromTo(slot, { "--slide": "0px" }, {
+      "--slide": () => {
+        const left = docOffset(slot).x;
+        return `${toLeft ? -(left + slot.offsetWidth + 80) : window.innerWidth - left + 80}px`;
+      },
+      duration: 0.8,
+      ease: "power1.in",
+    }, 0);
   });
 
   // Mots supplémentaires : depuis l'extérieur de l'écran, côté le plus proche

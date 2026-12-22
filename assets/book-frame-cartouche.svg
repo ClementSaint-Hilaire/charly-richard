@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+  <!-- Cartouche doré (border-image, tranche 18, répétition « round ») : angles échancrés,
+       filet plein + roulette perlée. Côtés : motif de 12 unités (4 perles) qui se répète sans raccord. -->
+  <defs>
+    <linearGradient id="or" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f3d998"/>
+      <stop offset=".45" stop-color="#cfa45b"/>
+      <stop offset=".6" stop-color="#e8c983"/>
+      <stop offset="1" stop-color="#b08442"/>
+    </linearGradient>
+    <g id="corner">
+      <!-- échancrure : quart de cercle centré sur l'angle, filet + perles -->
+      <path d="M18 2H12A10 10 0 0 1 2 12V18" stroke="url(#or)" stroke-width="1.2"/>
+      <circle cx="16.5" cy="6.2" r=".85"/>
+      <circle cx="14.3" cy="9.1" r=".85"/><circle cx="12" cy="12" r=".85"/><circle cx="9.1" cy="14.3" r=".85"/>
+      <circle cx="6.2" cy="16.5" r=".85"/>
+      <!-- étoile dans l'échancrure -->
+      <path d="M4.2 4.2L5 2.6L5.8 4.2L7.4 5L5.8 5.8L5 7.4L4.2 5.8L2.6 5Z"/>
+    </g>
+  </defs>
+  <g fill="url(#or)">
+    <use href="#corner"/>
+    <use href="#corner" transform="matrix(-1 0 0 1 48 0)"/>
+    <use href="#corner" transform="matrix(1 0 0 -1 0 48)"/>
+    <use href="#corner" transform="matrix(-1 0 0 -1 48 48)"/>
+  </g>
+  <!-- côtés : filet + 4 perles par motif (pas de 3) -->
+  <g stroke="url(#or)" stroke-width="1.2">
+    <path d="M18 2H30"/><path d="M18 46H30"/><path d="M2 18V30"/><path d="M46 18V30"/>
+  </g>
+  <g fill="url(#or)">
+    <circle cx="19.5" cy="6.2" r=".85"/><circle cx="22.5" cy="6.2" r=".85"/><circle cx="25.5" cy="6.2" r=".85"/><circle cx="28.5" cy="6.2" r=".85"/>
+    <circle cx="19.5" cy="41.8" r=".85"/><circle cx="22.5" cy="41.8" r=".85"/><circle cx="25.5" cy="41.8" r=".85"/><circle cx="28.5" cy="41.8" r=".85"/>
+    <circle cx="6.2" cy="19.5" r=".85"/><circle cx="6.2" cy="22.5" r=".85"/><circle cx="6.2" cy="25.5" r=".85"/><circle cx="6.2" cy="28.5" r=".85"/>
+    <circle cx="41.8" cy="19.5" r=".85"/><circle cx="41.8" cy="22.5" r=".85"/><circle cx="41.8" cy="25.5" r=".85"/><circle cx="41.8" cy="28.5" r=".85"/>
+  </g>
+</svg>

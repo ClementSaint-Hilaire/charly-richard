@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Cabinet — Charly Richard</title>
+  <meta name="description" content="Depuis les années 1970, le Cabinet Charly-Richard accompagne les entrepreneurs de l’hôtellerie : son histoire, la continuité de ses relations, son équipe, sa méthode et ses valeurs.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Gambetta (primaire) — Fontshare : 500 (titres), 400 (textes) et 400 italique (sous-titres des chapitres, code 401).
+       Futura PT (secondaire) est une police Adobe Fonts :
+       remplacer Jost par le kit Typekit du client quand il sera disponible. -->
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,401&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-cabinet">
+
+  <header class="navbar">
+    <nav class="navbar__links" aria-label="Navigation principale">
+      <a href="#">Réalisation</a>
+      <a href="#">Hotellerie</a>
+      <a href="#">Plein air</a>
+      <a href="a-propos.html" aria-current="page">Le Cabinet</a>
+    </nav>
+    <a href="index.html" class="navbar__logo ccr-logo" aria-label="Cabinet Charly-Richard — accueil" data-logo>
+      <svg class="ccr-logo__svg" viewBox="0 0 453 48" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="ccr-clip-r"><rect x="290" y="-5" width="40.9" height="50"/></clipPath>
+          <clipPath id="ccr-clip-i"><rect x="330.9" y="-5" width="20" height="50"/></clipPath>
+        </defs>
+        <g class="ccr-lower">
+          <path d="M290.708 14.5772C288.949 14.7281 287.994 15.6329 286.938 18.0456L278.343 37.3471C274.724 45.5403 272.663 47.2499 268.239 47.2499C267.385 47.2499 266.631 47.1996 265.978 47.0991L266.581 43.329C267.234 43.4798 267.888 43.5297 268.742 43.5297C272.361 43.5297 274.272 42.1729 275.528 38.9058L276.634 36.1411L268.843 18.6483C267.536 15.7331 267.134 14.7783 264.972 14.5772V13.4709C267.586 13.6217 268.34 13.6723 269.848 13.6723C271.507 13.6723 272.764 13.6217 275.126 13.4709V14.5772C272.915 14.6275 272.06 15.2306 272.06 16.437C272.06 17.0402 272.261 17.7943 272.663 18.7493L278.645 32.1697L284.476 18.6988C284.827 17.9448 284.978 17.3414 284.978 16.7885C284.978 15.3812 283.771 14.6275 281.66 14.5772V13.4709C283.822 13.6217 284.827 13.6723 286.134 13.6723C287.843 13.6723 288.949 13.6217 290.708 13.4709V14.5772Z"/>
+          <path d="M56.2528 0.454374C56.0516 2.12033 56.0017 4.039 56.0017 6.36124V16.1738C58.081 15.1296 60.5291 13.0248 64.6038 13.0248C70.0368 13.0248 73.1561 17.3159 73.1562 23.4748C73.1562 30.9463 68.6788 36.8534 60.9821 36.8536C57.2595 36.8536 54.2911 35.5989 52.4298 34.4378V19.9521C50.9213 20.7548 49.1658 21.5636 47.1565 22.3981L47.1193 31.4989C47.1193 34.6677 47.988 35.1282 50.9013 35.1282V36.1499C49.6747 36.5588 48.4482 36.7633 47.4771 36.7633C45.1771 36.7633 43.5922 35.6901 43.5922 32.6746V31.2944C41.3433 34.3611 38.7369 36.7633 35.0569 36.7633C31.9903 36.7633 29.6902 34.9233 29.6902 31.7545C29.6903 27.308 34.1203 24.5805 43.6433 21.6522C43.5922 17.9212 42.0184 15.1938 37.7762 15.1938C35.0163 15.1938 32.757 16.3703 31.1726 17.7503L30.3547 16.8813C32.5525 14.5302 35.1591 12.6392 39.1967 12.6392C43.8888 12.6392 47.0116 15.2135 47.1552 20.5232C49.1885 19.6565 50.9968 18.7967 52.4298 17.8664V7.42082C52.4298 4.84659 52.4297 3.73597 51.9268 3.18062C51.5243 2.72627 50.8199 2.62527 49.0592 2.47382V1.31264C51.826 1.1107 53.3352 0.65628 55.3977 0L56.2528 0.454374ZM62.7428 15.852C60.0264 15.852 58.11 17.4055 56.0017 18.4104V32.8147C57.4102 34.2786 59.1207 35.2885 61.6359 35.2885C66.5658 35.2884 69.4833 31.1988 69.4833 24.8379C69.4833 19.8402 67.6222 15.8521 62.7428 15.852ZM43.6433 23.3946C37.7656 25.2599 33.3189 27.0528 33.3189 30.6816C33.319 32.5726 34.495 34.0547 36.7949 34.0547C39.708 34.0546 42.11 31.5503 43.5922 29.4548L43.6433 23.3946Z"/>
+          <path d="M122.211 13.0248C127.694 13.0248 130.562 16.66 130.562 22.1627V24.1311H114.766V24.535C114.766 30.29 117.381 34.1777 122.814 34.1778C125.933 34.1778 128.197 32.8651 129.757 31.4011L130.612 32.3603C128.499 34.733 125.48 36.8536 121.204 36.8536C114.614 36.8534 111.093 32.0065 111.093 25.6457C111.093 18.5275 115.319 13.0248 122.211 13.0248ZM121.406 14.5394C117.683 14.5395 115.319 17.7703 114.866 22.7679L126.94 22.465C126.94 18.275 125.581 14.5394 121.406 14.5394Z"/>
+          <path d="M138.506 13.8325L146.304 13.5296V15.751H138.506V29.1797C138.506 33.4708 139.713 34.6322 142.38 34.6322C143.637 34.6322 144.794 34.3292 145.85 33.9254L146.354 35.1875C144.593 36.0962 142.631 36.8535 140.317 36.8536C136.594 36.8536 134.934 34.8339 134.934 30.7952V15.751H131.563V14.6403C134.884 14.0345 136.393 11.4091 137.198 7.72373H138.506V13.8325Z"/>
+          <path d="M227.623 13.0595C232.348 13.0595 235.464 15.7233 235.464 21.2022L235.414 31.6074C235.414 34.6139 236.209 35.139 238.838 35.1724C240.432 34.9728 241.379 34.8209 241.829 34.1709C242.282 33.5174 242.332 32.4115 242.332 30.3005V20.4481C242.332 17.9852 242.332 16.8792 241.829 16.2761C241.427 15.8238 240.724 15.7232 239.015 15.5724V14.4163C241.729 14.2152 243.237 13.813 245.298 13.1093L246.152 13.6123C245.951 15.271 245.901 17.1812 245.901 19.4933V19.8448C247.912 16.6279 250.324 13.5619 254.044 13.5618C254.396 13.5618 254.848 13.5616 255.351 13.6622L254.798 17.2814C251.028 17.2814 248.113 18.2868 245.901 21.3026V30.3503C245.901 32.3107 246.002 33.4171 246.354 34.0705C246.806 34.8242 247.811 34.9751 250.576 35.1762V36.2818C247.158 36.131 246.504 36.0811 244.142 36.0811C242.808 36.0811 242.019 36.0974 241.168 36.1385C239.224 36.337 237.173 36.8005 236.316 36.8005C234.055 36.8005 231.946 35.729 231.946 32.7636V31.4061C229.734 34.422 227.17 36.7848 223.551 36.7848C220.535 36.7847 218.273 34.9749 218.273 31.8586C218.273 27.4855 222.797 23.9163 231.996 22.0062C231.946 18.337 230.387 15.6229 226.215 15.6229C223.501 15.6229 221.289 16.7288 219.731 18.086L218.927 17.2315C221.088 14.9193 223.652 13.0595 227.623 13.0595ZM231.996 23.6149C226.015 24.9217 221.842 27.234 221.842 30.8028C221.842 32.6626 222.999 34.1204 225.261 34.1204C228.126 34.1202 230.488 31.6576 231.946 29.5968L231.996 23.6149Z"/>
+          <path d="M400.455 13.057C405.18 13.057 408.297 15.7214 408.297 21.2004L408.247 31.6055C408.247 34.6129 409.043 35.1374 411.673 35.1705C413.265 34.9711 414.212 34.8186 414.662 34.169C415.115 33.5155 415.165 32.4096 415.165 30.2986V20.4462C415.165 17.9833 415.165 16.8774 414.662 16.2742C414.26 15.8219 413.556 15.7213 411.848 15.5705V14.4144C414.562 14.2133 416.07 13.8111 418.131 13.1074L418.985 13.6104C418.784 15.2691 418.734 17.1793 418.734 19.4914V19.8429C420.744 16.626 423.157 13.56 426.877 13.5599C427.228 13.5599 427.681 13.5598 428.184 13.6603L427.631 17.2795C423.861 17.2795 420.945 18.2849 418.734 21.3007V30.3484C418.734 32.3087 418.835 33.4145 419.186 34.068C419.639 34.822 420.644 34.9732 423.408 35.1743V36.2799C419.99 36.1291 419.337 36.0786 416.974 36.0786C415.636 36.0786 414.846 36.0953 413.993 36.1367C412.05 36.3356 410.005 36.7987 409.149 36.7987C406.887 36.7986 404.778 35.727 404.778 32.7617V31.4042C402.567 34.42 400.003 36.7827 396.384 36.7829C393.368 36.7829 391.106 34.9731 391.106 31.8567C391.106 27.4836 395.63 23.9144 404.829 22.0043C404.778 18.3351 403.22 15.621 399.048 15.621C396.334 15.621 394.122 16.7269 392.564 18.0841L391.76 17.229C393.921 14.9169 396.485 13.057 400.455 13.057ZM404.829 23.613C398.847 24.9198 394.675 27.2321 394.675 30.8009C394.675 32.6607 395.831 34.1185 398.093 34.1185C400.958 34.1183 403.321 31.6557 404.778 29.5949L404.829 23.613Z"/>
+          <path d="M354.064 12.9686C356.678 12.9686 358.789 13.6222 360.548 14.5772L359.04 21.1114H357.985L356.728 15.2304C355.421 14.6776 354.215 14.5268 353.411 14.5267C348.635 14.5267 345.971 19.0506 345.971 24.4289C345.971 30.3602 348.836 34.0294 353.561 34.0295C356.727 34.0295 358.789 32.5217 360.096 30.9132L361.001 31.8182C359.09 34.432 356.175 36.6939 352.003 36.6939C346.273 36.6938 342.302 32.3208 342.302 25.3844C342.302 18.4477 346.524 12.9686 354.064 12.9686Z"/>
+          <path d="M449.179 0.452481C448.978 2.11122 448.928 4.0213 448.928 6.33348V29.3551C448.928 34.3314 449.481 34.6328 453 34.6328V35.7391L445.36 36.6939V32.4215C443.6 34.3819 440.885 36.6434 436.914 36.6434C431.486 36.6433 428.118 32.1699 428.118 25.8867C428.118 18.4977 432.793 12.9686 440.383 12.9686C442.293 12.9686 443.952 13.3709 445.36 13.8736V7.38926C445.36 4.82572 445.359 3.71966 444.857 3.16674C444.454 2.71436 443.751 2.61388 441.991 2.46309V1.30696C444.756 1.1059 446.264 0.653453 448.375 0L449.179 0.452481ZM439.73 14.5267C434.804 14.5267 431.788 18.4473 431.788 24.6801C431.788 29.7067 433.899 33.8288 438.724 33.8288C441.388 33.8287 443.55 32.6725 445.36 31.0641V17.0403C444.002 15.5826 442.293 14.5268 439.73 14.5267Z"/>
+          <path d="M80.5316 13.7316C80.3303 15.3975 80.2798 17.3162 80.2798 19.6384V30.3913C80.2798 32.3602 80.3807 33.471 80.7329 34.1273C81.1857 34.8844 82.1917 35.0361 83.8517 35.238V36.3487C81.5376 36.1972 80.8835 36.1468 78.5191 36.1468C76.1549 36.1468 76.793 36.1972 74.4789 36.3487V35.238C76.0885 35.0361 75.7524 34.8844 76.2049 34.2283C76.6577 33.572 76.7085 32.4612 76.7085 30.3409V20.6482C76.7085 18.124 76.708 17.0131 76.2049 16.4578C75.8024 16.0035 75.0981 15.9025 73.3878 15.7005V14.5898C76.1545 14.3374 77.6136 13.9334 79.7263 13.2772L80.5316 13.7316Z"/>
+          <path d="M99.5187 13.0248C104.65 13.0248 107.316 16.2561 107.316 22.0618V30.3913C107.316 32.3602 107.367 33.471 107.719 34.1273C108.172 34.8843 109.178 35.0361 110.838 35.238V36.3487C108.524 36.1972 107.87 36.1468 105.505 36.1468C103.141 36.1468 102.487 36.1972 100.173 36.3487V35.238C101.782 35.0361 102.738 34.8845 103.241 34.2283C103.644 33.572 103.744 32.4612 103.744 30.3409V23.2728C103.744 17.5684 101.38 15.852 97.758 15.852C94.79 15.852 92.5762 16.9627 90.9664 18.4268V30.3913C90.9664 32.3602 91.0674 33.471 91.4195 34.1273C91.8723 34.8844 92.8784 35.0361 94.5383 35.238V36.3487C92.2242 36.1972 91.5701 36.1468 89.2057 36.1468C86.8416 36.1468 86.1875 36.1973 83.8737 36.3487V35.238C85.4832 35.0361 86.4387 34.8843 86.8915 34.2283C87.3443 33.572 87.3951 32.4612 87.3951 30.3409V20.6482C87.3951 18.124 87.3946 17.0131 86.8915 16.4578C86.4891 16.0035 85.7847 15.9025 84.0744 15.7005V14.5898C86.8412 14.3374 88.3505 13.9334 90.4129 13.2772L91.2182 13.7316C91.1176 14.7413 91.0169 15.8016 91.0169 17.0132C93.331 14.7919 95.7458 13.0248 99.5187 13.0248Z"/>
+          <path d="M197.193 0.452481C196.992 2.11122 196.942 4.02131 196.942 6.33348V16.9393C199.305 14.7277 201.768 12.9686 205.538 12.9686C210.815 12.9686 213.53 16.1854 213.53 21.9659V30.2601C213.53 32.2203 213.58 33.3262 213.982 33.9796C214.434 34.7336 215.39 34.8842 217.099 35.0853V36.1909C214.736 36.0401 214.083 35.9902 211.72 35.9902C209.358 35.9902 208.704 36.0401 206.392 36.1909V35.0853C208.001 34.8842 208.956 34.7334 209.458 34.08C209.861 33.4265 209.961 32.3207 209.961 30.2096V22.9213C209.961 17.3419 207.548 15.7833 203.879 15.7832C200.813 15.7832 198.651 16.8893 196.942 18.2968V30.2601C196.942 32.2203 197.043 33.3262 197.395 33.9796C197.847 34.7335 198.852 34.8842 200.511 35.0853V36.1909C198.199 36.0401 197.545 35.9902 195.183 35.9902C192.77 35.9902 192.167 36.0401 189.805 36.1909V35.0853C191.413 34.8842 192.418 34.7334 192.871 34.08C193.273 33.4265 193.374 32.3207 193.374 30.2096V7.33878C193.374 4.8255 193.373 3.71966 192.871 3.16674C192.468 2.71439 191.765 2.61388 190.006 2.46309V1.30696C192.77 1.1059 194.278 0.653453 196.389 0L197.193 0.452481Z"/>
+          <path d="M262.747 0.452481C262.546 2.11123 262.496 4.02129 262.496 6.33348V28.601C262.496 31.6672 262.445 33.1754 262.948 33.9796C263.4 34.7336 264.406 34.8842 266.065 35.0853V36.1909C263.753 36.0401 263.099 35.9902 260.736 35.9902C258.324 35.9902 257.72 36.0401 255.358 36.1909V35.0853C256.966 34.8842 257.972 34.7334 258.424 34.08C258.977 33.326 258.927 31.8178 258.927 28.601V7.33878C258.927 4.8256 258.927 3.71968 258.424 3.16674C258.022 2.71436 257.318 2.61387 255.559 2.46309V1.30696C258.324 1.10589 259.831 0.653408 261.942 0L262.747 0.452481Z"/>
+          <path d="M368.599 0.452481C368.398 2.11123 368.348 4.02129 368.348 6.33348V16.9393C370.71 14.7276 373.173 12.9686 376.943 12.9686C382.221 12.9687 384.935 16.1855 384.935 21.9659V30.2601C384.935 32.2203 384.986 33.3262 385.388 33.9796C385.84 34.7335 386.795 34.8842 388.504 35.0853V36.1909C386.142 36.0401 385.488 35.9902 383.126 35.9902C380.764 35.9902 380.11 36.0401 377.798 36.1909V35.0853C379.406 34.8842 380.361 34.7333 380.864 34.08C381.266 33.4265 381.367 32.3207 381.367 30.2096V22.9213C381.367 17.3418 378.954 15.7832 375.284 15.7832C372.218 15.7832 370.056 16.8894 368.348 18.2968V30.2601C368.348 32.2203 368.448 33.3262 368.8 33.9796C369.252 34.7336 370.258 34.8842 371.917 35.0853V36.1909C369.605 36.0401 368.951 35.9902 366.589 35.9902C364.176 35.9902 363.573 36.0401 361.21 36.1909V35.0853C362.819 34.8842 363.824 34.7334 364.276 34.08C364.678 33.4265 364.779 32.3206 364.779 30.2096V7.33878C364.779 4.82566 364.779 3.71969 364.276 3.16674C363.874 2.71437 363.17 2.61387 361.411 2.46309V1.30696C364.176 1.10589 365.684 0.65341 367.795 0L368.599 0.452481Z"/>
+          <path d="M300.51 23.2728H288.346V21.1114L300.51 20.3572V23.2728Z"/>
+          <path d="M77.9656 3.07965C79.4245 3.07965 80.6319 4.24089 80.6319 5.70492C80.6318 7.21932 79.4244 8.38005 77.9656 8.38005C76.4566 8.37992 75.2994 7.21924 75.2993 5.70492C75.2993 4.24097 76.4565 3.07978 77.9656 3.07965Z"/>
+          <path d="M335.275 3.0664C336.733 3.0664 337.94 4.22261 337.94 5.68031C337.94 7.18813 336.733 8.34408 335.275 8.34408C333.767 8.34408 332.612 7.18813 332.612 5.68031C332.612 4.22261 333.767 3.0664 335.275 3.0664Z"/>
+          <path d="M312.406 2.01061C321.353 2.01067 325.928 4.87581 325.928 10.3547C325.928 14.8786 322.861 18.2466 317.081 19.6037L323.465 29.4056C326.682 34.2811 328.19 34.6834 330.904 34.9849C332.512 34.7839 333.064 34.7334 333.516 34.08C333.968 33.4265 334.019 32.3207 334.019 30.2096V20.5586C334.019 18.0453 334.019 16.9394 333.516 16.3865C333.114 15.9342 332.41 15.8334 330.701 15.6324V14.5267C333.466 14.2754 334.924 13.8732 337.035 13.2198L337.839 13.6723C337.638 15.331 337.588 17.2411 337.588 19.5532V30.2601C337.588 32.2203 337.688 33.3262 338.04 33.9796C338.493 34.7335 339.498 34.8842 341.156 35.0853V36.1909C338.844 36.0401 338.191 35.9902 335.828 35.9902C333.466 35.9902 333.216 36.0401 330.904 36.1909C329.044 36.1407 327.838 36.0906 326.632 36.0906C325.576 36.0906 324.47 36.1407 323.263 36.1909L313.412 20.207C312.557 20.2573 311.602 20.3074 310.596 20.3074H307.731V28.6515C307.731 31.2652 307.782 32.7734 308.234 33.5776C308.787 34.4821 309.893 34.6329 312.155 34.9345V36.1909C309.239 36.0401 308.535 35.9902 305.821 35.9902C303.258 35.9902 302.504 36.0401 299.589 36.1909V34.9345C301.8 34.6329 302.906 34.4821 303.409 33.5272C303.911 32.7229 304.062 31.2651 304.062 28.601V9.5507C304.062 6.8868 304.012 5.42897 303.409 4.52418C302.906 3.7702 301.75 3.46814 299.689 3.26708V2.01061H312.406ZM307.731 18.3466C308.787 18.4974 309.893 18.5984 311.049 18.5984C319.041 18.5984 321.956 15.532 321.956 11.0583C321.956 6.48422 318.639 3.66907 311.853 3.66907H307.731V18.3466Z" clip-path="url(#ccr-clip-i)"/>
+        </g>
+        <g class="ccr-cap ccr-cap--logo" style="--to:translate(0.174px,-1.041px) scale(0.711)"><path d="M17.708 1.4641C21.2294 1.46412 24.5999 2.32244 27.5679 3.73597L26.1089 13.0248H24.7508L23.2917 4.49326C21.2292 3.48358 19.267 3.23111 17.4057 3.23111C9.10533 3.23128 4.1752 10.6524 4.1752 18.9821C4.17526 27.6653 8.70331 35.0865 17.5572 35.0865C19.7202 35.0865 21.6321 34.6826 23.3927 34.0263L24.7508 25.7466H26.1089L27.5174 34.9856C23.7445 36.2981 20.4746 36.8536 16.9532 36.8536C6.33866 36.8535 8.19638e-05 30.4419 0 19.6384C0 9.33973 7.04304 1.4641 17.708 1.4641Z"/></g>
+        <g class="ccr-cap ccr-cap--logo" style="--to:translate(-104.861px,10.26px) scale(0.714)"><path d="M177.955 1.45778C181.474 1.45784 184.841 2.31218 187.807 3.71956L186.349 12.9686H184.992L183.534 4.4737C181.474 3.46843 179.513 3.21724 177.653 3.21722C169.36 3.21722 164.434 10.6063 164.434 18.9001C164.434 27.5457 168.958 34.9345 177.804 34.9345C179.966 34.9344 181.876 34.5327 183.635 33.8793L184.992 25.6356H186.349L187.756 34.8341C183.987 36.1409 180.719 36.6939 177.201 36.6939C166.595 36.6939 160.262 30.3101 160.262 19.5532C160.262 9.2991 167.299 1.45778 177.955 1.45778Z"/></g>
+        <g class="ccr-cap ccr-cap--logo" style="--to:translate(-193.773px,22.459px) scale(0.706)"><path d="M312.406 2.01061C321.353 2.01067 325.928 4.87581 325.928 10.3547C325.928 14.8786 322.861 18.2466 317.081 19.6037L323.465 29.4056C326.682 34.2811 328.19 34.6834 330.904 34.9849C332.512 34.7839 333.064 34.7334 333.516 34.08C333.968 33.4265 334.019 32.3207 334.019 30.2096V20.5586C334.019 18.0453 334.019 16.9394 333.516 16.3865C333.114 15.9342 332.41 15.8334 330.701 15.6324V14.5267C333.466 14.2754 334.924 13.8732 337.035 13.2198L337.839 13.6723C337.638 15.331 337.588 17.2411 337.588 19.5532V30.2601C337.588 32.2203 337.688 33.3262 338.04 33.9796C338.493 34.7335 339.498 34.8842 341.156 35.0853V36.1909C338.844 36.0401 338.191 35.9902 335.828 35.9902C333.466 35.9902 333.216 36.0401 330.904 36.1909C329.044 36.1407 327.838 36.0906 326.632 36.0906C325.576 36.0906 324.47 36.1407 323.263 36.1909L313.412 20.207C312.557 20.2573 311.602 20.3074 310.596 20.3074H307.731V28.6515C307.731 31.2652 307.782 32.7734 308.234 33.5776C308.787 34.4821 309.893 34.6329 312.155 34.9345V36.1909C309.239 36.0401 308.535 35.9902 305.821 35.9902C303.258 35.9902 302.504 36.0401 299.589 36.1909V34.9345C301.8 34.6329 302.906 34.4821 303.409 33.5272C303.911 32.7229 304.062 31.2651 304.062 28.601V9.5507C304.062 6.8868 304.012 5.42897 303.409 4.52418C302.906 3.7702 301.75 3.46814 299.689 3.26708V2.01061H312.406ZM307.731 18.3466C308.787 18.4974 309.893 18.5984 311.049 18.5984C319.041 18.5984 321.956 15.532 321.956 11.0583C321.956 6.48422 318.639 3.66907 311.853 3.66907H307.731V18.3466Z" clip-path="url(#ccr-clip-r)"/></g>
+        <g transform="scale(0.545)">
+          <g class="ccr-cap ccr-cap--mono" style="--from:translate(-0.448px,2.684px) scale(1.407)"><path d="M0 23.6738C0 10.0809 9.04028 0 23.2836 0C27.9013 0 32.3239 0.975569 36.3563 2.79663L33.9498 14.7636H31.9987L29.5923 3.77221C27.381 2.79663 25.1047 2.47144 22.9584 2.47144C12.5523 2.47144 6.89403 12.032 6.89403 22.6332C6.89403 33.8198 12.3572 43.1202 23.2836 43.1202C25.625 43.1202 25.165 46.0932 27.1811 45.3778L36.5626 44.3913C31.6198 46.0823 26.8069 46.1177 22.4493 46.1177C8.21754 45.3778 0 37.592 0 23.6738Z"/></g>
+          <g class="ccr-cap ccr-cap--mono" style="--from:translate(269.287px,-26.348px) scale(1.401)"><path d="M17.137 44.3914C17.137 30.7985 26.1772 20.7176 40.4206 20.7176C45.0383 20.7176 49.4609 21.6931 53.4932 23.5142L51.0868 35.4812H49.1357L46.7292 24.4898C44.5179 23.5142 42.2416 23.189 40.0954 23.189C29.6893 23.189 24.031 32.7496 24.031 43.3508C24.031 54.5374 29.4942 63.8378 40.4206 63.8378C42.7619 63.8378 42.3019 66.8108 44.3181 66.0954L53.9333 64.3185C48.9904 66.0095 43.9438 66.8353 39.5863 66.8353C25.3545 66.0954 17.137 58.3096 17.137 44.3914Z"/></g>
+          <g class="ccr-cap ccr-cap--mono" style="--from:translate(503.356px,-58.341px) scale(1.417)"><path d="M73.5234 86.1812V88.0022C70.7267 87.8722 68.9707 87.8071 67.2797 87.8071C65.6538 87.8071 64.0928 87.8722 62.3368 88.0022L49.9145 67.4502C48.9389 67.5152 47.9634 67.5803 46.9228 67.5803H43.6058V77.9213C43.6058 81.4334 43.6709 83.3845 44.1912 84.4251C44.9066 85.5958 46.2073 85.7909 49.069 86.1812V88.0022C44.8415 87.8071 44.0611 87.7421 40.484 87.7421C37.1671 87.7421 36.1915 87.8071 32.0291 88.0022V86.1812C34.7607 85.7909 36.0614 85.5308 36.7118 84.4251C37.3622 83.3195 37.4922 81.4334 37.4922 77.8563V53.8572C37.4922 50.2151 37.4272 48.3941 36.7118 47.2884C36.0614 46.2478 25.8489 45.9226 23.4425 45.5974V43.7764H49.134C60.5807 43.7764 67.1496 47.0283 67.1496 54.5727C67.1496 60.4911 63.0522 64.6536 56.0281 66.5397L64.5481 79.6123C68.0602 84.9454 70.0113 85.7259 73.5234 86.1812ZM43.6058 46.1177V64.7836C44.9066 64.9788 46.2724 65.1088 47.7032 65.1088C57.0037 65.1088 60.5808 61.2716 60.5808 55.6783C60.5808 49.6298 56.1582 46.1177 48.3536 46.1177H43.6058Z"/></g>
+        </g>
+      </svg>
+    </a>
+    <div class="navbar__right">
+      <span class="navbar__clock">PARIS <time data-clock>--:--</time></span>
+      <a href="contact.html" class="btn btn--primary btn--small">Contact</a>
+    </div>
+  </header>
+
+  <!-- Page « Le Cabinet » : un livre que l'on feuillette. Fil conducteur : la confiance à l'épreuve du temps.
+       Page de titre + sommaire, cinq chapitres (chacun ouvert par un volume relié), puis la quatrième de couverture.
+       ≥ 992px (animations actives) : la scène s'épingle sous la navbar et les chapitres défilent
+       à l'horizontale au rythme du scroll (js/a-propos.js). Sinon : lecture verticale.
+       Textes, effectif, citation et légendes à faire valider par le cabinet. -->
+  <main class="cabinet" data-cabinet>
+    <div class="cabinet__stage" data-stage>
+      <div class="cabinet__track" data-track>
+
+        <!-- ============ Page de titre + sommaire ============ -->
+        <section class="cover" id="sommaire" aria-labelledby="cover-title" data-cover>
+          <h1 class="cover__title" id="cover-title" data-intro>La confiance à l’épreuve du temps.</h1>
+
+          <nav class="toc" aria-label="Sommaire">
+            <ol class="toc__list">
+              <li class="toc__item" data-intro><a class="toc__link" href="#histoire"><span class="toc__name">Histoire</span><span class="toc__leader" aria-hidden="true"></span><span class="toc__theme">Le passé</span></a></li>
+              <li class="toc__item" data-intro><a class="toc__link" href="#continuite"><span class="toc__name">Continuité</span><span class="toc__leader" aria-hidden="true"></span><span class="toc__theme">Le lien</span></a></li>
+              <li class="toc__item" data-intro><a class="toc__link" href="#equipe"><span class="toc__name">Équipe</span><span class="toc__leader" aria-hidden="true"></span><span class="toc__theme">L’humain</span></a></li>
+              <li class="toc__item" data-intro><a class="toc__link" href="#methode"><span class="toc__name">Méthode</span><span class="toc__leader" aria-hidden="true"></span><span class="toc__theme">Le savoir-faire</span></a></li>
+              <li class="toc__item" data-intro><a class="toc__link" href="#valeurs"><span class="toc__name">Valeurs</span><span class="toc__leader" aria-hidden="true"></span><span class="toc__theme">Les convictions</span></a></li>
+            </ol>
+          </nav>
+        </section>
+
+        <!-- ============ 01 — Histoire ============
+             DA : millésime « 1970 » monumental, photographies d'archives, tirages argentiques.
+             « Depuis les années 1970 » : prestation de serment de Maître Richard en 1973, date de fondation à confirmer. -->
+        <section class="chapter chapter--history" id="histoire" aria-labelledby="histoire-title" data-chapter>
+          <div class="volume" style="--w:109;--h:652" aria-hidden="true" data-volume>
+            <span class="book__cover book__cover--piece">
+              <span class="book__caisson book__caisson--cartouche"></span>
+              <span class="book__nerf"></span>
+              <span class="book__piece"><span class="book__lettering"><span class="volume__num">01</span>Histoire</span></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson book__caisson--cartouche book__caisson--long"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__nerf"></span>
+              <span class="book__piece book__piece--marque"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson book__caisson--cartouche"></span>
+            </span>
+          </div>
+
+          <div class="chapter__col chapter__col--split history__opening">
+            <header class="chapter__head">
+              <h2 class="chapter__title" id="histoire-title">Le temps passe.<br> L’expérience demeure.</h2>
+            </header>
+            <p class="vintage" aria-hidden="true">1970</p>
+          </div>
+
+          <figure class="photo photo--silver history__photo-tall" style="--ratio:3/4">
+            <div class="photo__frame"><img class="photo__img" src="assets/a-propos/archive-paris.webp" width="1086" height="1448" alt="Photographie d’archives : deux hommes en costume dans un salon" loading="lazy"></div>
+            <figcaption class="photo__caption">Archives du cabinet, Paris</figcaption>
+          </figure>
+
+          <div class="chapter__col chapter__col--end chapter__text">
+            <p>C’est à Paris, dans les années 1970, que débute l’histoire du Cabinet <span class="nowrap">Charly-Richard</span>, sous l’impulsion de son fondateur.</p>
+            <p>Au fil des décennies, le cabinet a accompagné les transformations du paysage hôtelier français, l’évolution de ses acteurs et la complexification de son environnement juridique.</p>
+          </div>
+
+          <div class="history__pair">
+            <figure class="photo photo--silver" style="--ratio:4/3">
+              <div class="photo__frame"><img class="photo__img" src="assets/a-propos/archive-consultation.webp" width="1600" height="1280" alt="Photographie d’archives : une salle de réunion et sa longue table ovale" loading="lazy"></div>
+              <figcaption class="photo__caption">Archives du cabinet</figcaption>
+            </figure>
+            <figure class="photo photo--silver" style="--ratio:4/5">
+              <div class="photo__frame"><img class="photo__img" src="assets/a-propos/cabinet.webp" width="1800" height="1200" alt="Façade de l’immeuble du cabinet, rue François Bonvin à Paris" loading="lazy"></div>
+              <figcaption class="photo__caption">Le cabinet, rue François Bonvin</figcaption>
+            </figure>
+          </div>
+
+          <div class="chapter__col chapter__text">
+            <p>De ses premières consultations auprès des adhérents du syndicat de l’hôtellerie à l’accompagnement de groupes hôteliers et d’investisseurs, le cabinet a construit son savoir-faire au contact direct de ceux qui entreprennent.</p>
+            <p>Aujourd’hui, cette expérience se prolonge auprès de nouveaux acteurs, de nouveaux territoires et de nouveaux projets, notamment dans l’hôtellerie de plein air.</p>
+          </div>
+        </section>
+
+        <!-- ============ 02 — Continuité ============
+             Signature de la page : « Trois générations. Une même confiance. »
+             DA : trois compositions photographiques (du noir et blanc à la couleur), reliées par un filet continu. -->
+        <section class="chapter chapter--continuity" id="continuite" aria-labelledby="continuite-title" data-chapter>
+          <div class="volume" style="--w:159;--h:549" aria-hidden="true" data-volume>
+            <span class="book__cover book__cover--jansen">
+              <span class="book__caisson"></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson book__caisson--titre"><span class="book__lettering"><span class="volume__num">02</span>Continuité</span></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
+            </span>
+          </div>
+
+          <div class="chapter__col chapter__col--split continuity__opening">
+            <header class="chapter__head">
+              <h2 class="chapter__title chapter__title--signature" id="continuite-title">Trois générations.<br> Une même confiance.</h2>
+            </header>
+            <p class="chapter__lead chapter__lead--sans">Nous avons accompagné les grands-parents dans leurs premières acquisitions, leurs enfants dans le développement de leur activité, et accompagnons aujourd’hui leurs petits-enfants dans leurs propres ambitions.</p>
+          </div>
+
+          <!-- Filet continu : tracé au scroll, de la première à la troisième génération -->
+          <ol class="lineage" aria-label="Trois générations de clients" data-lineage>
+            <li class="lineage__item lineage__item--up">
+              <figure class="photo photo--gen1" style="--ratio:2/3">
+                <div class="photo__frame"><img class="photo__img" src="assets/a-propos/generation-1.webp" width="1200" height="1801" alt="Un couple âgé, vu de dos, se promène bras dessus bras dessous dans un jardin public" loading="lazy"></div>
+              </figure>
+              <div class="lineage__label">
+                <span class="lineage__num" aria-hidden="true">I</span>
+                <p class="lineage__who">Les grands-parents</p>
+                <p class="lineage__what">Leurs premières acquisitions</p>
+              </div>
+            </li>
+            <li class="lineage__item lineage__item--down">
+              <div class="lineage__label">
+                <span class="lineage__num" aria-hidden="true">II</span>
+                <p class="lineage__who">Leurs enfants</p>
+                <p class="lineage__what">Le développement de leur activité</p>
+              </div>
+              <figure class="photo photo--gen2" style="--ratio:3/2">
+                <div class="photo__frame"><img class="photo__img" src="assets/a-propos/generation-2.webp" width="1800" height="1350" alt="Un rendez-vous de conseil autour d’une table en marbre" loading="lazy"></div>
+              </figure>
+            </li>
+            <li class="lineage__item lineage__item--up">
+              <figure class="photo photo--gen3" style="--ratio:4/5">
+                <div class="photo__frame"><img class="photo__img" src="assets/a-propos/generation-3.webp" width="1200" height="1500" alt="Un jeune couple feuillette un livre, assis sur un canapé" loading="lazy"></div>
+              </figure>
+              <div class="lineage__label">
+                <span class="lineage__num" aria-hidden="true">III</span>
+                <p class="lineage__who">Leurs petits-enfants</p>
+                <p class="lineage__what">Leurs propres ambitions</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="chapter__col chapter__col--split continuity__closing">
+            <div class="chapter__text">
+              <p>Cette continuité nous confère une connaissance approfondie des entreprises, mais aussi des femmes et des hommes qui les font vivre.</p>
+              <p>Au-delà des opérations juridiques, nous entretenons une mémoire des entreprises, de leur histoire, de leurs équilibres et de leurs ambitions.</p>
+            </div>
+            <p class="chapter__statement chapter__statement--l">Être le conseil historique d’une famille d’entrepreneurs, c’est aussi porter une part de responsabilité dans ce qu’elle transmet aux générations suivantes.</p>
+          </div>
+        </section>
+
+        <!-- ============ 03 — Équipe ============
+             Effectif (8) et profils à confirmer : seuls trois profils sont identifiés à ce jour. -->
+        <section class="chapter chapter--team" id="equipe" aria-labelledby="equipe-title" data-chapter>
+          <div class="volume" style="--w:133;--h:594" aria-hidden="true" data-volume>
+            <span class="book__cover book__cover--nerfs">
+              <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson book__caisson--titre"><span class="book__lettering"><span class="volume__num">03</span>Équipe</span></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+            </span>
+          </div>
+
+          <div class="chapter__col chapter__col--split">
+            <header class="chapter__head">
+              <h2 class="chapter__title" id="equipe-title">La force du collectif, la&nbsp;proximité de chacun.</h2>
+            </header>
+            <div class="chapter__text">
+              <p>Le Cabinet <span class="nowrap">Charly-Richard</span> réunit une équipe à taille humaine, animée par une culture commune du conseil et de l’accompagnement.</p>
+              <p>La complémentarité de nos parcours, de nos compétences et de nos expériences nous permet d’appréhender chaque dossier dans sa globalité, sous ses dimensions juridiques, fiscales et patrimoniales.</p>
+            </div>
+          </div>
+
+          <div class="chapter__col chapter__col--split team__words">
+            <div class="chapter__text">
+              <p class="chapter__lead--sans">Nous cultivons une relation directe avec nos clients, fondée sur l’écoute, la connaissance mutuelle et la continuité des échanges.</p>
+            </div>
+            <p class="chapter__statement chapter__statement--l">Parce que derrière chaque entreprise, il y a avant tout une histoire humaine.</p>
+          </div>
+
+          <!-- Chiffres : carte sombre à frises, comme les chiffres clés de l'accueil -->
+          <div class="figures" data-figures>
+            <div class="stat__bands" aria-hidden="true"><span class="stat__band"><img src="assets/stat-band-1.svg" alt=""></span><span class="stat__band"><img src="assets/stat-band-2.svg" alt=""></span><span class="stat__band"><img src="assets/stat-band-2.svg" alt=""></span><span class="stat__band"><img src="assets/stat-band-2.svg" alt=""></span></div>
+            <ul class="figures__list" aria-label="Le cabinet en chiffres">
+              <li class="figure"><span class="figure__num"><span data-count="8">8</span></span><span class="figure__label">Membres au sein du cabinet</span></li>
+              <li class="figure"><span class="figure__num"><span data-count="50">50</span>+</span><span class="figure__label">Années d’expérience</span></li>
+              <li class="figure"><span class="figure__num"><span data-count="3">3</span></span><span class="figure__label">Générations de clients accompagnées</span></li>
+            </ul>
+            <div class="stat__bands" aria-hidden="true"><span class="stat__band"><img src="assets/stat-band-1.svg" alt=""></span><span class="stat__band"><img src="assets/stat-band-2.svg" alt=""></span><span class="stat__band"><img src="assets/stat-band-2.svg" alt=""></span><span class="stat__band"><img src="assets/stat-band-2.svg" alt=""></span></div>
+          </div>
+
+          <!-- Portraits : tous au même format. Ajouter un <li class="member"> par profil dès que le nom et la fonction sont connus. -->
+          <ul class="team" aria-label="L’équipe du cabinet">
+            <li class="member">
+              <figure class="photo photo--portrait" style="--ratio:3/4">
+                <div class="photo__frame"><img class="photo__img" src="assets/a-propos/portrait-charly-richard.svg" width="900" height="1200" alt="Portrait de Maître Charly Richard" loading="lazy"></div>
+              </figure>
+              <h3 class="member__name">Maître Charly Richard</h3>
+              <p class="member__role">Fondateur</p>
+            </li>
+            <li class="member">
+              <figure class="photo photo--portrait" style="--ratio:3/4">
+                <div class="photo__frame"><img class="photo__img" src="assets/a-propos/portrait-barbara-malergue.svg" width="900" height="1200" alt="Portrait de Maître Barbara Malergue" loading="lazy"></div>
+              </figure>
+              <h3 class="member__name">Maître Barbara Malergue</h3>
+              <p class="member__role">Avocate depuis 2005</p>
+            </li>
+            <li class="member">
+              <figure class="photo photo--portrait" style="--ratio:3/4">
+                <div class="photo__frame"><img class="photo__img" src="assets/a-propos/portrait-benoit-despres.svg" width="900" height="1200" alt="Portrait de Benoît Després" loading="lazy"></div>
+              </figure>
+              <h3 class="member__name">Benoît Després</h3>
+              <p class="member__role">Juriste</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- ============ 04 — Méthode ============
+             DA : quatre étapes qui se dévoilent au fil du défilement, reliées par une ligne continue. -->
+        <section class="chapter chapter--method" id="methode" aria-labelledby="methode-title" data-chapter>
+          <div class="volume" style="--w:129;--h:533" aria-hidden="true" data-volume>
+            <span class="book__cover book__cover--filets">
+              <span class="book__filets"></span>
+              <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__filets"></span>
+              <span class="book__caisson book__caisson--titre"><span class="book__lettering"><span class="volume__num">04</span>Méthode</span></span>
+              <span class="book__filets"></span>
+              <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__filets"></span>
+              <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__filets"></span>
+              <span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
+              <span class="book__filets"></span>
+            </span>
+          </div>
+
+          <div class="chapter__col chapter__col--split">
+            <header class="chapter__head">
+              <h2 class="chapter__title" id="methode-title">Notre intervention ne&nbsp;s’arrête pas à la signature.</h2>
+            </header>
+            <div class="chapter__text">
+              <p>Un acte juridique n’est jamais une fin en soi. Il s’inscrit dans une stratégie, une ambition et, plus largement, dans la vie d’une entreprise.</p>
+              <p>Notre approche repose sur une compréhension globale de votre situation et sur un accompagnement qui s’inscrit dans la durée.</p>
+            </div>
+          </div>
+
+          <ol class="method" aria-label="Notre accompagnement en quatre temps" data-method>
+            <li class="method__step">
+              <span class="method__num" aria-hidden="true">01.</span>
+              <h3 class="method__title">Comprendre</h3>
+              <p class="method__text">Appréhender votre situation, vos motivations, votre environnement et vos ambitions avant d’envisager toute solution.</p>
+            </li>
+            <li class="method__step">
+              <span class="method__num" aria-hidden="true">02.</span>
+              <h3 class="method__title">Anticiper</h3>
+              <p class="method__text">Identifier les risques, mesurer les implications juridiques, fiscales et patrimoniales, et préparer les décisions à venir.</p>
+            </li>
+            <li class="method__step">
+              <span class="method__num" aria-hidden="true">03.</span>
+              <h3 class="method__title">Construire</h3>
+              <p class="method__text">Élaborer les solutions adaptées à votre projet, en coordination avec les différents acteurs qui vous accompagnent&nbsp;: experts-comptables, notaires, banques et intermédiaires.</p>
+            </li>
+            <li class="method__step">
+              <span class="method__num" aria-hidden="true">04.</span>
+              <h3 class="method__title">Pérenniser</h3>
+              <p class="method__text">Assurer la continuité de notre accompagnement au-delà de l’opération initiale, dans la gestion, le développement et la transmission de votre entreprise.</p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- ============ 05 — Valeurs ============
+             Les cinq convictions, reliées comme des volumes ; puis la citation de Maître Richard
+             (issue de la visio de cadrage, formulation écrite à faire valider). -->
+        <section class="chapter chapter--values" id="valeurs" aria-labelledby="valeurs-title" data-chapter>
+          <div class="volume" style="--w:144;--h:632" aria-hidden="true" data-volume>
+            <span class="book__cover">
+              <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
+              <span class="book__frame"><span class="book__title"><span class="volume__num">05</span>Valeurs</span></span>
+              <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
+            </span>
+          </div>
+
+          <div class="chapter__col chapter__col--split">
+            <header class="chapter__head">
+              <h2 class="chapter__title" id="valeurs-title">Le droit comme instrument de confiance.</h2>
+            </header>
+            <p class="chapter__lead">Notre conception du métier repose sur des convictions forgées au fil des décennies, qui orientent chacune de nos interventions.</p>
+          </div>
+
+          <!-- Convictions : couvertures reliées (teintes de la palette) : toile à frises frappées, cartouche, filets ou encadrement dorés ;
+               chaque plat compose son titre autrement (--centre, --tete, --axe, --eclate : voir style.css) -->
+          <ul class="values" aria-label="Nos convictions">
+            <li class="value value--dark">
+              <div class="book__cover value__cover">
+                <span class="value__bands" aria-hidden="true"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
+                <div class="book__frame value__frame">
+                  <span class="value__num" aria-hidden="true">I</span>
+                  <div class="value__body">
+                    <h3 class="value__title">La rigueur.</h3>
+                    <p class="value__text">Accorder à chaque mot, chaque clause et chaque décision l’attention qu’ils méritent. Concevoir des actes dont la clarté résiste au passage du temps.</p>
+                  </div>
+                </div>
+                <span class="value__bands" aria-hidden="true"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
+              </div>
+            </li>
+            <li class="value value--red value--cartouche value--centre">
+              <div class="book__cover value__cover">
+                <div class="book__frame value__frame">
+                  <span class="value__num" aria-hidden="true">II</span>
+                  <div class="value__body">
+                    <h3 class="value__title">La proximité.</h3>
+                    <p class="value__text">Connaître nos clients au-delà de leurs dossiers. Comprendre leurs préoccupations, leurs ambitions et les réalités de leur quotidien.</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="value value--brown value--filets value--tete">
+              <div class="book__cover value__cover">
+                <div class="book__frame value__frame">
+                  <span class="value__num" aria-hidden="true">III</span>
+                  <div class="value__body">
+                    <h3 class="value__title">La conciliation.</h3>
+                    <p class="value__text">Privilégier le dialogue et la recherche de solutions équilibrées lorsque la situation le permet. Préserver les intérêts de nos clients sans faire du conflit une finalité.</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="value value--ochre value--axe">
+              <div class="book__cover value__cover">
+                <span class="value__bands" aria-hidden="true"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
+                <div class="book__frame value__frame">
+                  <span class="value__num" aria-hidden="true">IV</span>
+                  <div class="value__body">
+                    <h3 class="value__title">La discrétion.</h3>
+                    <p class="value__text">Exercer notre métier avec retenue, dans le respect absolu du secret professionnel et de la confiance qui nous est accordée.</p>
+                  </div>
+                </div>
+                <span class="value__bands" aria-hidden="true"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
+              </div>
+            </li>
+            <li class="value value--green value--dore value--eclate">
+              <div class="book__cover value__cover">
+                <div class="book__frame value__frame">
+                  <span class="value__num" aria-hidden="true">V</span>
+                  <div class="value__body">
+                    <h3 class="value__title">La transmission.</h3>
+                    <p class="value__text">Cultiver un savoir-faire qui ne cesse de s’enrichir, pour accompagner les entrepreneurs d’aujourd’hui comme ceux de demain.</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Citation : signature manuscrite (la même que sur l'accueil), tracée au scroll -->
+          <figure class="maxim" data-maxim>
+            <p class="maxim__label">La philosophie du cabinet</p>
+            <blockquote class="maxim__quote"><p>«&nbsp;Un acte bien rédigé est celui qui n’a pas besoin d’être plaidé.&nbsp;»</p></blockquote>
+            <figcaption class="maxim__cite">
+              <span>Maître Charly Richard, fondateur</span>
+              <svg class="about__signature maxim__signature" viewBox="0 0 347 123" role="img" aria-label="Signature : Charly-Richard" data-signature>
+            <path pathLength="1" d="M50.9 30.1C53.1 26.8 57.4 23.5 57.5 20.1C57.6 16.8 55 11.9 52.1 10.1C48.8 8.2 42.8 8.6 38.1 10.1C32.4 11.9 25.9 17 21 22.1C15.7 27.5 10.8 35 7.8 42.1C4.9 49 2.3 57.6 3.1 64.1C3.7 69.7 6.2 76.1 10.2 79.1C14.2 82.2 21.7 82.7 27.4 82.1C33.4 81.5 40 79.1 45.2 75.1C51.2 70.6 55.6 61.9 60.4 55.1C65.2 48.3 70.6 40.2 73.9 34.1C76.2 29.7 79 25.4 79 22.1C79 19.8 77.9 16.5 76.5 16.1C75.1 15.7 72.2 18 70.5 20.1C67.9 23.3 66.6 29.4 64.6 35.1C62.1 42.3 59.7 52.2 57.1 60.1C54.7 67.4 52.1 74.1 49.6 81.1C52.1 76.8 54.2 71.4 57 68.1C59.3 65.4 62.4 62.2 64.6 62.1C66.2 62.1 68.1 63.5 68.8 65.1C69.7 67.3 67.1 72.2 67.2 75.1C67.3 77.4 67.5 80.8 68.6 81.1C70.3 81.6 75 75 78 72.1C80.8 69.4 83.4 66.8 86.1 64.1C84.3 63.1 82.7 61 80.8 61.1C78.6 61.2 75.3 63.8 73.5 66.1C71.6 68.6 69.5 73.4 69.9 76.1C70.2 78.1 72 80.9 73.6 81.1C75.8 81.4 80.2 77 82.5 74.1C84.7 71.3 85.5 67.4 87.1 64.1C86 68.1 83.6 73 83.9 76.1C84.2 78.2 85.4 81 86.6 81.1C88.5 81.2 92.2 73.2 94.5 70.1C96.2 67.8 97.5 66.1 99.1 64.1C100.1 65.1 101 66.9 102.3 67.1C103.6 67.3 106.1 64.6 106.8 65.1C107.7 65.7 106 69.7 106 72.1C106 74.7 105.7 79.8 106.9 80.1C109 80.6 116.8 67.3 121.1 60.1C125.7 52.4 130.9 41.4 133.6 35.1C135.2 31.4 137.6 27.9 136.9 26.1C136.5 24.9 134.7 23.9 133.5 24.1C131.6 24.5 129.2 28.5 127.4 32.1C124.6 37.6 122.1 47.6 120.4 55.1C118.8 61.9 116.1 70.5 117.2 75.1C117.9 77.9 119.9 81.1 121.6 81.1C123.8 81.1 127 75.1 129 72.1C130.7 69.4 131.7 66.8 133.1 64.1C131.7 68.1 128.7 73 128.9 76.1C129.1 78.2 130.3 80.8 131.6 81.1C133.3 81.5 137 78.5 138.9 76.1C141.3 73.2 142.4 68.1 144.1 64.1C141.9 71.1 140.2 78.3 137.6 85.1C135 91.9 132 99.3 128.4 105.1C125.3 110.1 121.4 115.8 118 118.1C115.8 119.6 112.6 120.9 111.5 120.1C110.4 119.4 110.3 116.3 111.1 114.1C112.3 110.2 118 104.5 122.7 100.1C128.1 95.1 135.8 90.8 142.3 86.1C148.9 81.4 156.5 77.9 162 72.1C167.7 66 171.4 58.2 175.7 50.1C180.6 41 186.1 27.9 189.5 20.1C191.7 15.2 192.9 12.1 194.6 8.1C197 6.8 198.7 4.9 201.7 4.1C205.8 3 213.5 2.4 217.7 4.1C221.1 5.6 224.9 8.8 225.6 12.1C226.3 15.9 223.1 22.2 219.9 26.1C216.5 30.3 210.6 33.8 205.3 36.1C200.1 38.4 194 38.8 188.3 40.1C191.5 40.8 195.2 40.1 197.8 42.1C200.9 44.5 202.7 50.4 204.4 55.1C206.2 60.3 206 67.7 208 72.1C209.5 75.5 211.4 79.2 213.9 80.1C216.3 81 219.8 79.7 222.4 78.1C225.6 76.2 228.9 70.9 231 68.1C232.5 66.2 233.2 64.8 234.3 63.1C233.3 67.1 231.2 71.8 231.2 75.1C231.2 77.4 231.7 80.9 232.6 81.1C233.6 81.3 235.5 77.9 236.9 76.1C238.6 74 240 71.1 241.8 69.1C243.4 67.3 245.1 65.6 246.9 64.6C248.6 63.7 250.5 63.6 252.3 63.1C250.2 63.4 247.9 63.2 246.1 64.1C244.2 65.1 242.5 67.1 241.3 69.1C239.9 71.3 238.2 75 238.7 77.1C239.1 78.8 240.9 80.9 242.6 81.1C245.1 81.4 249 78.3 252.2 75.1C257.4 69.9 263.4 57.9 267.7 50.1C271.2 43.7 275 36.8 276.4 32.1C277.2 29.3 278.1 25.9 277.2 25.1C276.5 24.5 274.2 25 272.9 26.1C270.6 28.1 269.2 34.9 267.3 40.1C265 46.6 262.8 55 260.6 62.1C258.5 68.7 256.6 74.8 254.6 81.1C257.1 76.8 259.1 71 262 68.1C264.1 66 267.5 63.5 269.1 64.1C270.5 64.6 271.2 67.8 271.5 70.1C271.8 73.2 268.7 80.4 269.6 81.1C270.2 81.5 271.8 80.2 273.2 79.1C275.8 77 280.4 70.8 283 68.1C284.6 66.4 285.7 65.4 287.1 64.1C285.2 63.4 283.4 61.7 281.6 62.1C279.4 62.5 276.5 65.6 275 68.1C273.5 70.6 272.1 74.8 272.7 77.1C273.2 78.9 275.1 81.1 276.6 81.1C278.8 81.2 282.4 76.9 284.5 74.1C286.6 71.2 287.5 67.4 289.1 64.1C287.9 68.4 285.1 74.1 285.7 77.1C286 78.9 287.5 81.1 288.6 81.1C290.5 81 293.6 73.2 295.5 70.1C296.9 67.8 297.9 66.1 299.1 64.1C300.1 65.1 301 66.9 302.3 67.1C303.6 67.3 306.1 64.6 306.8 65.1C307.7 65.7 306.1 69.7 306 72.1C305.8 74.7 304.9 79.7 305.9 80.1C307.1 80.6 311.9 73 314.5 70.1C316.5 67.8 318.2 66.1 320.1 64.1C318.2 63.4 316.5 61.8 314.6 62.1C312.2 62.5 308.7 65.5 307 68.1C305.3 70.8 303.5 75.9 304.4 78.1C305.1 79.8 307.7 81.2 309.6 81.1C312.3 80.9 316 77.2 318.5 74.1C321.3 70.5 322.6 65.4 325.1 60.1C328.4 53 333.2 42.6 336.6 35.1C339.4 28.9 341.5 23.8 344 18.1C342.1 22.8 340.4 26.6 338.4 32.1C335.6 39.8 332.1 51.3 329.1 60.1C326.4 67.9 324.6 75.9 321.4 82.1C318.7 87.2 316.7 91.7 312 95.1C305.9 99.6 296.7 102.1 285.7 104.1C268 107.3 240 106 215.1 106.1C187.1 106.2 153.6 105 125.7 104.1C101.1 103.3 75.5 102.9 56.4 101.1C42.9 99.8 28.6 98.9 21.7 96.1C18.4 94.7 17.3 92.8 15 91.1"/>
+            <path pathLength="1" d="M237.7 50.1L240.2 48.1"/>
+          </svg>
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- ============ Quatrième de couverture : prise de contact ============
+             Reprend la section CTA de l'accueil (fond texturé, voile noir 40 %). -->
+        <section class="cta closing" aria-labelledby="closing-title" data-closing>
+          <img class="cta__bg" src="assets/cta-bg.webp" width="1536" height="864" alt="" loading="lazy">
+          <div class="cta__inner">
+            <h2 class="cta__title" id="closing-title">Chaque projet<br> commence par<br> un échange.</h2>
+            <div class="cta__content">
+              <p class="cta__text">Vous envisagez une acquisition, préparez une cession ou souhaitez être accompagné dans le développement de votre entreprise&nbsp;?</p>
+              <a href="contact.html" class="btn cta__button">Prendre contact maintenant</a>
+              <a href="#sommaire" class="closing__back">Revenir au sommaire</a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer : révélé par-dessous la page (collant sous <main>) ; les livres, habillés
+       comme ceux du hero, défilent en boucle (motif de 5 livres répété par js/footer.js) -->
+  <footer class="footer" data-footer>
+    <div class="footer__shelf" aria-hidden="true">
+      <div class="footer__track" data-footer-track>
+        <div class="footer__books" data-footer-books>
+          <span class="footer__book" style="--w:109;--h:652"><span class="book__cover book__cover--piece"><span class="book__caisson book__caisson--cartouche"></span><span class="book__nerf"></span><span class="book__piece"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson book__caisson--cartouche book__caisson--long"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__piece book__piece--marque"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span><span class="book__nerf"></span><span class="book__caisson book__caisson--cartouche"></span></span></span>
+          <span class="footer__book" style="--w:159;--h:549"><span class="book__cover book__cover--jansen"><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson book__caisson--titre"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span></span></span>
+          <span class="footer__book" style="--w:133;--h:594"><span class="book__cover book__cover--nerfs"><span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson book__caisson--titre"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span><span class="book__nerf"></span><span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span></span></span>
+          <span class="footer__book" style="--w:129;--h:533"><span class="book__cover book__cover--filets"><span class="book__filets"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson book__caisson--titre"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span><span class="book__filets"></span></span></span>
+          <span class="footer__book" style="--w:144;--h:632"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+        </div>
+        <div class="footer__books" data-footer-books>
+          <span class="footer__book" style="--w:109;--h:652"><span class="book__cover book__cover--piece"><span class="book__caisson book__caisson--cartouche"></span><span class="book__nerf"></span><span class="book__piece"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson book__caisson--cartouche book__caisson--long"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__piece book__piece--marque"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span><span class="book__nerf"></span><span class="book__caisson book__caisson--cartouche"></span></span></span>
+          <span class="footer__book" style="--w:159;--h:549"><span class="book__cover book__cover--jansen"><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson book__caisson--titre"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span></span></span>
+          <span class="footer__book" style="--w:133;--h:594"><span class="book__cover book__cover--nerfs"><span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson book__caisson--titre"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span><span class="book__nerf"></span><span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span></span></span>
+          <span class="footer__book" style="--w:129;--h:533"><span class="book__cover book__cover--filets"><span class="book__filets"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson book__caisson--titre"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span><span class="book__filets"></span></span></span>
+          <span class="footer__book" style="--w:144;--h:632"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__brand">
+      <a href="index.html" class="footer__logo"><img src="assets/footer-logo.svg" width="1372" height="143" alt="Cabinet Charly-Richard — accueil"></a>
+      <nav class="footer__nav" aria-label="Plan du site">
+        <a href="#">Réalisation</a>
+        <a href="#">Hotellerie</a>
+        <a href="#">Plein air</a>
+        <a href="a-propos.html" aria-current="page">Le Cabinet</a>
+        <a href="#">Services</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__legal"><a href="#">Légal</a><span>©2026 Cabinet-Charly-Richard</span></p>
+      <p class="footer__credit"><a href="https://agence-orem.fr" target="_blank" rel="noopener">Branding &amp; site réalisé par l’agence Orem</a></p>
+    </div>
+  </footer>
+
+  <!-- Filtres de relief des livres (titres dorés, frises) : ombre interne + ombre portée -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <!-- Titre : lettres frappées en léger relief.
+           Reflet en haut à gauche et ombre interne en bas à droite (volume du trait),
+           ombre portée douce sur la toile. -->
+      <filter id="book-relief-text" x="-6%" y="-20%" width="118%" height="150%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="dropBlur"/>
+        <feOffset in="dropBlur" dx="0.7" dy="1.6" result="dropOff"/>
+        <feFlood flood-color="#0a0404" flood-opacity="0.85"/>
+        <feComposite in2="dropOff" operator="in" result="drop"/>
+
+        <feOffset in="SourceAlpha" dx="-0.6" dy="-1" result="shadeOff"/>
+        <feGaussianBlur in="shadeOff" stdDeviation="0.45" result="shadeBlur"/>
+        <feComposite in="SourceAlpha" in2="shadeBlur" operator="out" result="shadeMask"/>
+        <feFlood flood-color="#6e5a49" flood-opacity="0.75"/>
+        <feComposite in2="shadeMask" operator="in" result="innerShade"/>
+
+        <feOffset in="SourceAlpha" dx="0.4" dy="0.7" result="hiOff"/>
+        <feGaussianBlur in="hiOff" stdDeviation="0.35" result="hiBlur"/>
+        <feComposite in="SourceAlpha" in2="hiBlur" operator="out" result="hiMask"/>
+        <feFlood flood-color="#fffdf8" flood-opacity="1"/>
+        <feComposite in2="hiMask" operator="in" result="innerHi"/>
+
+        <feMerge>
+          <feMergeNode in="drop"/>
+          <feMergeNode in="SourceGraphic"/>
+          <feMergeNode in="innerShade"/>
+          <feMergeNode in="innerHi"/>
+        </feMerge>
+      </filter>
+
+      <!-- Frises : filets en relief (arête claire en haut, ombre portée en bas) -->
+      <filter id="book-relief-line" x="-4%" y="-80%" width="108%" height="260%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="0.55" result="dropBlur"/>
+        <feOffset in="dropBlur" dx="0.4" dy="1.1" result="dropOff"/>
+        <feFlood flood-color="#000" flood-opacity="0.9"/>
+        <feComposite in2="dropOff" operator="in" result="drop"/>
+
+        <feOffset in="SourceAlpha" dx="0" dy="0.6" result="hiOff"/>
+        <feComposite in="SourceAlpha" in2="hiOff" operator="out" result="hiMask"/>
+        <feFlood flood-color="#ffe9d2" flood-opacity="0.32"/>
+        <feComposite in2="hiMask" operator="in" result="innerHi"/>
+
+        <feMerge>
+          <feMergeNode in="drop"/>
+          <feMergeNode in="SourceGraphic"/>
+          <feMergeNode in="innerHi"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/footer.js"></script>
+  <script src="js/a-propos.js"></script>
+</body>
+</html>

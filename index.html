@@ -21,7 +21,7 @@
       <a href="#">Réalisation</a>
       <a href="#">Hotellerie</a>
       <a href="#">Plein air</a>
-      <a href="#">Le Cabinet</a>
+      <a href="a-propos.html">Le Cabinet</a>
     </nav>
     <a href="index.html" class="navbar__logo ccr-logo" aria-label="Cabinet Charly-Richard — accueil" data-logo>
       <svg class="ccr-logo__svg" viewBox="0 0 453 48" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -86,8 +86,34 @@
         </div>
       </div>
 
-      <!-- Bibliothèque : chaque livre se transforme en mot-clé (data-chip) au scroll -->
+      <!-- Bibliothèque : chaque livre se transforme en mot-clé (data-chip) au scroll.
+           Aux deux bouts, un livre d'habillage sans titre (.book-slot--deco) : il entre avec les autres
+           mais reste sur l'étagère (pas de mot-clé) ; masqué quand la rangée ne tient plus (< 1280px). -->
       <div class="books" data-books>
+        <div class="book-slot book-slot--deco" style="--w:121;--h:500" aria-hidden="true">
+          <span class="book book--deco-start">
+            <span class="book__body">
+              <span class="book__face book__face--top"></span>
+              <span class="book__face book__face--left"></span>
+              <span class="book__face book__face--right"></span>
+              <span class="book__spine">
+              <span class="book__cover book__cover--jansen">
+                <span class="book__caisson"></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"></span>
+              </span>
+              </span>
+            </span>
+          </span>
+        </div>
         <div class="book-slot" style="--w:109;--h:652">
           <a href="#" class="book" data-chip="accompagnement">
             <span class="book__body">
@@ -95,10 +121,18 @@
               <span class="book__face book__face--left" aria-hidden="true"></span>
               <span class="book__face book__face--right" aria-hidden="true"></span>
               <span class="book__spine">
-              <span class="book__cover" aria-hidden="true">
-                <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
-                <span class="book__frame"><span class="book__title">Notre contact</span></span>
-                <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
+              <span class="book__cover book__cover--nerfs" aria-hidden="true">
+                <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson book__caisson--titre"><span class="book__lettering">Notre contact</span></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
               </span>
               <span class="visually-hidden">Notre contact</span>
               <span class="book__label" aria-hidden="true">Accompagnement</span>
@@ -107,16 +141,22 @@
           </a>
         </div>
         <div class="book-slot" style="--w:159;--h:549">
-          <a href="#" class="book" data-chip="transmission">
+          <a href="a-propos.html" class="book" data-chip="transmission">
             <span class="book__body">
               <span class="book__face book__face--top" aria-hidden="true"></span>
               <span class="book__face book__face--left" aria-hidden="true"></span>
               <span class="book__face book__face--right" aria-hidden="true"></span>
               <span class="book__spine">
-              <span class="book__cover" aria-hidden="true">
-                <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
-                <span class="book__frame"><span class="book__title">À propos du Cabinet</span></span>
-                <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
+              <span class="book__cover book__cover--piece" aria-hidden="true">
+                <span class="book__caisson book__caisson--cartouche"></span>
+                <span class="book__nerf"></span>
+                <span class="book__piece"><span class="book__lettering">À propos du Cabinet</span></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson book__caisson--cartouche book__caisson--long"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+                <span class="book__nerf"></span>
+                <span class="book__piece book__piece--marque"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson book__caisson--cartouche"></span>
               </span>
               <span class="visually-hidden">À propos du Cabinet</span>
               <span class="book__label" aria-hidden="true">Transmission</span>
@@ -131,10 +171,18 @@
               <span class="book__face book__face--left" aria-hidden="true"></span>
               <span class="book__face book__face--right" aria-hidden="true"></span>
               <span class="book__spine">
-              <span class="book__cover" aria-hidden="true">
-                <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
-                <span class="book__frame"><span class="book__title">Hôtellerie</span></span>
-                <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
+              <span class="book__cover book__cover--jansen" aria-hidden="true">
+                <span class="book__caisson"></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson book__caisson--titre"><span class="book__lettering">Hôtellerie</span></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
               </span>
               <span class="visually-hidden">Hôtellerie</span>
               <span class="book__label" aria-hidden="true">Conseil historique</span>
@@ -167,16 +215,46 @@
               <span class="book__face book__face--left" aria-hidden="true"></span>
               <span class="book__face book__face--right" aria-hidden="true"></span>
               <span class="book__spine">
-              <span class="book__cover" aria-hidden="true">
-                <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
-                <span class="book__frame"><span class="book__title">Hôtellerie en plein air</span></span>
-                <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
+              <span class="book__cover book__cover--filets" aria-hidden="true">
+                <span class="book__filets"></span>
+                <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+                <span class="book__filets"></span>
+                <span class="book__caisson book__caisson--titre"><span class="book__lettering">Hôtellerie en plein air</span></span>
+                <span class="book__filets"></span>
+                <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+                <span class="book__filets"></span>
+                <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+                <span class="book__filets"></span>
+                <span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
+                <span class="book__filets"></span>
               </span>
               <span class="visually-hidden">Hôtellerie en plein air</span>
               <span class="book__label" aria-hidden="true">Confiance</span>
               </span>
             </span>
           </a>
+        </div>
+        <div class="book-slot book-slot--deco" style="--w:131;--h:516" aria-hidden="true">
+          <span class="book book--deco-end">
+            <span class="book__body">
+              <span class="book__face book__face--top"></span>
+              <span class="book__face book__face--left"></span>
+              <span class="book__face book__face--right"></span>
+              <span class="book__spine">
+              <span class="book__cover book__cover--nerfs">
+                <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+                <span class="book__nerf"></span>
+                <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+              </span>
+              </span>
+            </span>
+          </span>
         </div>
       </div>
     </section>
@@ -208,17 +286,31 @@
     <section class="about" data-about>
       <div class="about__stage" data-about-stage>
       <div class="about__book about__book--left" style="--h:632" aria-hidden="true" data-about-book>
-        <span class="book__cover">
-          <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
-          <span class="book__frame"><span class="book__title">Code du commerce</span></span>
-          <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
+        <span class="book__cover book__cover--piece">
+          <span class="book__caisson book__caisson--cartouche"></span>
+          <span class="book__nerf"></span>
+          <span class="book__piece"><span class="book__lettering">Code du commerce</span></span>
+          <span class="book__nerf"></span>
+          <span class="book__caisson book__caisson--cartouche book__caisson--long"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+          <span class="book__nerf"></span>
+          <span class="book__piece book__piece--marque"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
+          <span class="book__nerf"></span>
+          <span class="book__caisson book__caisson--cartouche"></span>
         </span>
       </div>
       <div class="about__book about__book--right" style="--h:652" aria-hidden="true" data-about-book>
-        <span class="book__cover">
-          <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
-          <span class="book__frame"><span class="book__title">Code Civil</span></span>
-          <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
+        <span class="book__cover book__cover--nerfs">
+          <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+          <span class="book__nerf"></span>
+          <span class="book__caisson book__caisson--titre"><span class="book__lettering">Code Civil</span></span>
+          <span class="book__nerf"></span>
+          <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+          <span class="book__nerf"></span>
+          <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+          <span class="book__nerf"></span>
+          <span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
+          <span class="book__nerf"></span>
+          <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
         </span>
       </div>
 
@@ -555,17 +647,17 @@
     <div class="footer__shelf" aria-hidden="true">
       <div class="footer__track" data-footer-track>
         <div class="footer__books" data-footer-books>
-          <span class="footer__book" style="--w:109;--h:652"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
-          <span class="footer__book" style="--w:159;--h:549"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
-          <span class="footer__book" style="--w:133;--h:594"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
-          <span class="footer__book" style="--w:129;--h:533"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:109;--h:652"><span class="book__cover book__cover--piece"><span class="book__caisson book__caisson--cartouche"></span><span class="book__nerf"></span><span class="book__piece"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson book__caisson--cartouche book__caisson--long"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__piece book__piece--marque"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span><span class="book__nerf"></span><span class="book__caisson book__caisson--cartouche"></span></span></span>
+          <span class="footer__book" style="--w:159;--h:549"><span class="book__cover book__cover--jansen"><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson book__caisson--titre"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span></span></span>
+          <span class="footer__book" style="--w:133;--h:594"><span class="book__cover book__cover--nerfs"><span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson book__caisson--titre"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span><span class="book__nerf"></span><span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span></span></span>
+          <span class="footer__book" style="--w:129;--h:533"><span class="book__cover book__cover--filets"><span class="book__filets"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson book__caisson--titre"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span><span class="book__filets"></span></span></span>
           <span class="footer__book" style="--w:144;--h:632"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
         </div>
         <div class="footer__books" data-footer-books>
-          <span class="footer__book" style="--w:109;--h:652"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
-          <span class="footer__book" style="--w:159;--h:549"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
-          <span class="footer__book" style="--w:133;--h:594"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
-          <span class="footer__book" style="--w:129;--h:533"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
+          <span class="footer__book" style="--w:109;--h:652"><span class="book__cover book__cover--piece"><span class="book__caisson book__caisson--cartouche"></span><span class="book__nerf"></span><span class="book__piece"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson book__caisson--cartouche book__caisson--long"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__piece book__piece--marque"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span><span class="book__nerf"></span><span class="book__caisson book__caisson--cartouche"></span></span></span>
+          <span class="footer__book" style="--w:159;--h:549"><span class="book__cover book__cover--jansen"><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson book__caisson--titre"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"></span><span class="book__nerf book__nerf--perle"></span><span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span></span></span>
+          <span class="footer__book" style="--w:133;--h:594"><span class="book__cover book__cover--nerfs"><span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson book__caisson--titre"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__nerf"></span><span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span><span class="book__nerf"></span><span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span></span></span>
+          <span class="footer__book" style="--w:129;--h:533"><span class="book__cover book__cover--filets"><span class="book__filets"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson book__caisson--titre"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span><span class="book__filets"></span><span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span><span class="book__filets"></span></span></span>
           <span class="footer__book" style="--w:144;--h:632"><span class="book__cover"><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span><span class="book__frame"></span><span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span></span></span>
         </div>
       </div>
@@ -576,7 +668,7 @@
         <a href="#">Réalisation</a>
         <a href="#">Hotellerie</a>
         <a href="#">Plein air</a>
-        <a href="#">Le Cabinet</a>
+        <a href="a-propos.html">Le Cabinet</a>
         <a href="#">Services</a>
         <a href="contact.html">Contact</a>
       </nav>

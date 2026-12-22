@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <!-- Maroquin : grain écrasé du cuir de chèvre, bosses éclairées en haut à gauche.
+       Sortie : reflets clairs et creux sombres en alpha, à poser sur n'importe quelle teinte. -->
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.15" numOctaves="3" seed="7" stitchTiles="stitch" result="n"/>
+    <feDiffuseLighting in="n" surfaceScale="1.3" diffuseConstant="1" lighting-color="#fff" result="lit">
+      <feDistantLight azimuth="225" elevation="52"/>
+    </feDiffuseLighting>
+    <!-- surface plane : L ≈ 0,79 ; clair : alpha = (L − 0,81) × 0,85 ; sombre : alpha = (0,75 − L) × 1,05 -->
+    <feColorMatrix in="lit" type="matrix" result="light"
+      values="0 0 0 0 1  0 0 0 0 0.93  0 0 0 0 0.84  0.85 0 0 0 -0.6885"/>
+    <feColorMatrix in="lit" type="matrix" result="dark"
+      values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.05 0 0 0 0.7875"/>
+    <feMerge><feMergeNode in="dark"/><feMergeNode in="light"/></feMerge>
+  </filter>
+  <rect width="200" height="200" filter="url(#grain)"/>
+</svg>

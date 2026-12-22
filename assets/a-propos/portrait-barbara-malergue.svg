@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <!-- Image temporaire : portrait de Maître Barbara Malergue
+       À remplacer par la photographie définitive (même nom de fichier ou nouveau src, cadrage 900 × 1200). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2=".45" y2="1">
+      <stop offset="0" stop-color="#ddd4c5"/>
+      <stop offset="1" stop-color="#b7ab98"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".32" cy=".28" r=".85">
+      <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <rect width="900" height="1200" fill="url(#light)"/>
+  <g fill="#8f8170" opacity=".55">
+    <circle cx="450" cy="504.0" r="153.0"/>
+    <path d="M108.0 1200 C108.0 864.0 270.0 768.0 450 768.0 C630.0 768.0 792.0 864.0 792.0 1200 Z"/>
+  </g>
+</svg>
