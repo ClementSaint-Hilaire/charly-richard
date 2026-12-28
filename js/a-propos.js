@@ -49,9 +49,44 @@
   const ease = "power3.out";
   const fadeUp = { autoAlpha: 0, y: 24, duration: 0.9, ease };
 
+  // Retours à la ligne que le navigateur calcule dans un titre (text-wrap: balance compris), figés en <br>.
+  // SplitText coupe « au plus long » : sans cela, les lignes de l'animation ne sont pas celles du texte
+  // restitué à la fin, et un mot saute d'une ligne à l'autre (« … collectif, la / proximité… » puis
+  // « … collectif, / la proximité… »). Les <br> sont retirés à la restitution (onRevert).
+  // Titres à texte direct seulement (texte et <br>) : SplitText découpe autrement un texte imbriqué (citation dans un <p>).
+  const freezeLines = (el) => {
+    if (![...el.children].every((child) => child.nodeName === "BR")) return;
+    const range = document.createRange();
+    const breaks = [];
+    let lastTop = null;
+    el.childNodes.forEach((node) => {
+      if (node.nodeName === "BR") { lastTop = null; return; } // saut déjà forcé par le balisage
+      if (node.nodeType !== Node.TEXT_NODE) return;
+      // mots séparés par une vraie espace (l'insécable &nbsp; reste dans le mot)
+      for (const word of node.data.matchAll(/[^ \t\n\r\f]+/g)) {
+        range.setStart(node, word.index);
+        range.setEnd(node, word.index + 1);
+        const rect = range.getClientRects()[0];
+        if (!rect) continue;
+        if (lastTop !== null && rect.top > lastTop + rect.height / 2) breaks.push([node, word.index]);
+        lastTop = rect.top;
+      }
+    });
+    // de la fin vers le début : les indices restent valables dans un même nœud texte
+    breaks.reverse().forEach(([node, i]) => {
+      const br = document.createElement("br");
+      br.dataset.frozen = "";
+      node.parentNode.insertBefore(br, node.splitText(i));
+    });
+  };
+
   // Lignes d'un titre : montent derrière un masque (jambages préservés, comme sur l'accueil)
   const splitLines = (el) => {
-    const split = SplitText.create(el, { type: "lines", mask: "lines" });
+    freezeLines(el);
+    const split = SplitText.create(el, {
+      type: "lines", mask: "lines",
+      onRevert: () => q("br[data-frozen]", el).forEach((br) => br.remove()),
+    });
     gsap.set(split.masks, { paddingBottom: "0.14em", marginBottom: "-0.14em" });
     return split;
   };

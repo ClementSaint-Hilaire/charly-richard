@@ -2467,15 +2467,15 @@ main {
 .value__bands .book__band { flex: none; }
 .value__frame {
   flex-direction: column;
-  justify-content: space-between;
-  padding: 22px 20px 20px;
+  justify-content: flex-start;
+  /* avec les frises, même zone utile que les plats dorés (48px en tête, 44px en pied) : crans égaux */
+  padding: 18px 20px 14px;
 }
 .value__num,
 .value__title {
   color: #f3ece0;
-  filter: url(#book-relief-text); /* lettres frappées, comme les titres des livres */
+  filter: url(#book-deboss-text); /* lettres incrustées dans le plat : ombre interne, sans ombre portée */
 }
-.value__body { min-height: 8.6em; } /* même hauteur de bloc : titres alignés d'une couverture à l'autre */
 /* Décors de plats, même vocabulaire que les dos (voir « Reliures ») :
    toile frappée à froid (sans modificateur), --dore : maroquin, encadrement doré à fleurons d'angle,
    --filets : veau moucheté, triple filet doré, --cartouche : maroquin, cartouche à angles échancrés */
@@ -2532,38 +2532,27 @@ main {
   color: var(--typo-secondary-inverse);
   text-wrap: pretty; /* pas de mot seul en dernière ligne */
 }
-/* Mise en page des plats : chaque conviction compose son titre autrement, comme les couvertures
-   d'une même bibliothèque, et deux plats voisins ne se ressemblent jamais.
-   Par défaut : chiffre en tête, titre et texte en pied, à gauche.
-   --centre : chiffre, titre et texte groupés et centrés au milieu du plat, comme dans un cartouche ;
-   --tete : titre et texte en tête, chiffre en pied, à droite ;
-   --axe : chiffre en tête, titre et texte en pied, centrés sur l'axe du plat ;
-   --eclate : titre en tête face au chiffre, texte seul en pied */
-:is(.value--centre, .value--tete) .value__body { min-height: 0; }
-:is(.value--centre, .value--axe) .value__frame { align-items: center; text-align: center; }
-:is(.value--centre, .value--axe) .value__title { text-wrap: balance; }
-:is(.value--centre, .value--axe) .value__text { max-width: 30ch; text-wrap: balance; }
-.value--centre .value__frame { justify-content: center; gap: 20px; }
-.value--tete .value__frame { flex-direction: column-reverse; } /* le chiffre (premier) passe en pied */
-.value--tete .value__num { align-self: flex-end; }
-.value--eclate .value__frame {
-  display: grid;
-  grid-template: "title num" auto ". ." 1fr "text text" auto / minmax(0, 1fr) auto;
-  align-items: baseline;
-  column-gap: 16px;
+/* Mise en page des plats : une progression d'un livre à l'autre. Le chiffre reste en tête ;
+   le titre (et son texte) descend d'un cran régulier à chaque volume, de la tête du plat (I)
+   jusqu'au pied (V) : les titres de la rangée tracent une diagonale.
+   --pas (0 à 4) partage l'espace libre du plat entre les deux cales du bloc (::before au-dessus,
+   ::after en dessous). Le texte réserve 4 lignes : même bloc d'un plat à l'autre, donc crans égaux. */
+.value:nth-child(1) { --pas: 0; }
+.value:nth-child(2) { --pas: 1; }
+.value:nth-child(3) { --pas: 2; }
+.value:nth-child(4) { --pas: 3; }
+.value:nth-child(5) { --pas: 4; }
+.value__body {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
 }
-.value--eclate .value__body { display: contents; }
-.value--eclate .value__title { grid-area: title; }
-.value--eclate .value__num { grid-area: num; }
-.value--eclate .value__text { grid-area: text; margin-top: 0; }
-/* Plat étroit : le titre ne tient plus face au chiffre, qui monte d'une ligne (toujours à droite).
-   Seuil en em du titre (« transmission. » ≈ 5.8em) + chiffre, gouttière et marges du plat (≈ 125px) ;
-   la taille posée sur le livre ne sert qu'à ce calcul : chiffre, titre et texte fixent la leur. */
-.value--eclate { container-type: inline-size; font-size: var(--fs-2xl); }
-@container (inline-size < calc(6em + 125px)) {
-  .value--eclate .value__frame { grid-template: "num" auto "title" auto "." 1fr "text" auto / minmax(0, 1fr); row-gap: 12px; }
-  .value--eclate .value__num { justify-self: end; }
-}
+.value__body::before,
+.value__body::after { content: ""; }
+.value__body::before { flex: var(--pas, 0) 0 0; }
+.value__body::after  { flex: calc(4 - var(--pas, 0)) 0 0; }
+.value__text { min-height: 4lh; }
 
 /* Citation de Maître Richard */
 .maxim {
