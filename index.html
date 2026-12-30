@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Charly Richard</title>
   <script>document.documentElement.classList.add('js');</script>
+  <!-- Dans le <head> : la navbar est prête dès le premier affichage. data-persist : elle reste en place de page en page -->
+  <script src="js/navbar.js" data-persist></script>
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +22,7 @@
     <nav class="navbar__links" aria-label="Navigation principale">
       <a href="#">Réalisation</a>
       <a href="hotellerie.html">Hotellerie</a>
-      <a href="#">Plein air</a>
+      <a href="hotellerie-de-plein-air.html">Plein air</a>
       <a href="a-propos.html">Le Cabinet</a>
     </nav>
     <a href="index.html" class="navbar__logo ccr-logo" aria-label="Cabinet Charly-Richard — accueil" data-logo>
@@ -209,7 +211,7 @@
           </a>
         </div>
         <div class="book-slot" style="--w:144;--h:632">
-          <a href="#" class="book" data-chip="confiance">
+          <a href="hotellerie-de-plein-air.html" class="book" data-chip="confiance">
             <span class="book__body">
               <span class="book__face book__face--top" aria-hidden="true"></span>
               <span class="book__face book__face--left" aria-hidden="true"></span>
@@ -386,7 +388,7 @@
             <h3 class="domain-card__title">Hôtellerie de plein air</h3>
             <p class="domain-card__text">L’acquisition et l’exploitation d’un camping soulèvent des problématiques juridiques particulières. Statut du foncier, urbanisme, contrats d’exploitation ou structuration de l’investissement&nbsp;: nous vous accompagnons dans la compréhension et la maîtrise de ces enjeux.</p>
           </div>
-          <a href="#" class="btn domain-card__btn">Découvrir notre expertise en hôtellerie de plein air</a>
+          <a href="hotellerie-de-plein-air.html" class="btn domain-card__btn">Découvrir notre expertise en hôtellerie de plein air</a>
         </article>
       </div>
 
@@ -667,7 +669,7 @@
       <nav class="footer__nav" aria-label="Plan du site">
         <a href="#">Réalisation</a>
         <a href="hotellerie.html">Hotellerie</a>
-        <a href="#">Plein air</a>
+        <a href="hotellerie-de-plein-air.html">Plein air</a>
         <a href="a-propos.html">Le Cabinet</a>
         <a href="#">Services</a>
         <a href="contact.html">Contact</a>
@@ -735,7 +737,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
-  <script src="js/navbar.js"></script>
   <script src="js/footer.js"></script>
   <script src="js/main.js"></script>
   <script src="js/expertises.js"></script>

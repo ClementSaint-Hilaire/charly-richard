@@ -1,7 +1,7 @@
 /* =========================================================
    Cabinet Charly-Richard — page contact
    1. Intro : visuel, accroche (lignes masquées, même geste que le hero de l'accueil),
-      champs, étapes, puis navbar
+      champs, étapes, puis navbar (sauf si elle vient de la page précédente : js/navbar.js, 1.)
    2. Étapes : le bandeau, plus large que la colonne, défile en le glissant à la souris
       (pavé tactile, tactile et clavier : défilement natif)
    ========================================================= */
@@ -48,10 +48,12 @@
       }
 
       tl.from(fields, { ...fade, stagger: 0.04 }, 0.45)
-        .from(steps, { ...fade, y: 18 }, 0.85)
-        .from(logo, { autoAlpha: 0, y: -10, duration: 0.7, ease }, 1.0)
-        .from(links, { autoAlpha: 0, y: -10, duration: 0.6, ease, stagger: 0.05 }, 1.1)
-        .from(right, { autoAlpha: 0, y: -10, duration: 0.6, ease, stagger: 0.06 }, 1.15);
+        .from(steps, { ...fade, y: 18 }, 0.85);
+      if (!document.documentElement.classList.contains("nav-persist")) {
+        tl.from(logo, { autoAlpha: 0, y: -10, duration: 0.7, ease }, 1.0)
+          .from(links, { autoAlpha: 0, y: -10, duration: 0.6, ease, stagger: 0.05 }, 1.1)
+          .from(right, { autoAlpha: 0, y: -10, duration: 0.6, ease, stagger: 0.06 }, 1.15);
+      }
     });
   }
 

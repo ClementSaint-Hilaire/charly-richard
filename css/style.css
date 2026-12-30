@@ -226,10 +226,11 @@ main {
 }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* Intro : masqué jusqu'au lancement de l'animation (évite un flash) */
-.js .navbar__links a,
-.js .navbar__logo,
-.js .navbar__right > *,
+/* Intro : masqué jusqu'au lancement de l'animation (évite un flash).
+   .nav-persist (js/navbar.js) : la navbar vient de la page précédente, elle reste affichée. */
+.js:not(.nav-persist) .navbar__links a,
+.js:not(.nav-persist) .navbar__logo,
+.js:not(.nav-persist) .navbar__right > *,
 .js .hero__eyebrow,
 .js .hero__title,
 .js .hero__text,
@@ -2892,7 +2893,8 @@ html.has-hscroll { overscroll-behavior-x: none; }
 }
 
 /* =========================================================
-   Page « Hôtellerie » (hotellerie.html)
+   Pages « Hôtellerie » (hotellerie.html) et « Hôtellerie de plein air » (hotellerie-de-plein-air.html,
+   même trame ; ce qui lui est propre est regroupé plus bas)
    La carte « Hôtellerie » de l'accueil, dépliée. Composants repris tels quels : livres du hero,
    chiffres clés (.stat), tableau des expertises (.expertises), sommaire (.toc), CTA, FAQ.
    Fil conducteur : sept volumes, un par prestation (.tome--*), quatre d'entre eux dès le hero.
@@ -2934,25 +2936,13 @@ html.has-hscroll { overscroll-behavior-x: none; }
 .tome--exploitation { --cover: #855921; } /* ocre */
 .tome--transmission { --cover: #e5c9a4; } /* sable : mêmes réglages que le livre sable de l'accueil */
 .tome--differends   { --cover: #351600; } /* brun */
+.tome--foncier      { --cover: #2b5a3a; } /* vert bouteille */
+.tome--urbanisme    { --cover: #855921; } /* ocre */
 .tome--transmission,
 .tome--transmission .book__cover--filets { --grain: url("../assets/book-calf-blond.svg") 0 0 / 320px 320px; }
 .tome--transmission :is(.book__lettering, .book__imprint) {
   color: #3b2416;
   filter: drop-shadow(0 .5px 0 rgba(255, 248, 236, .4));
-}
-
-/* Volume posé à côté du texte : dos seul, ombre des livres de la section « Sans / Avec le Cabinet » */
-.tome {
-  --k: .86;
-  position: relative;
-  width: calc(var(--w) * var(--k) * 1px);
-  height: calc(var(--h) * var(--k) * 1px);
-  border-radius: 9px;
-  overflow: hidden;
-  box-shadow:
-    2px 2px 3px rgba(33, 18, 19, .28),
-    10px 10px 18px -4px rgba(33, 18, 19, .26),
-    28px 26px 48px -14px rgba(33, 18, 19, .22);
 }
 
 /* ---------- 01 — Hero ---------- */
@@ -3084,15 +3074,21 @@ html.has-hscroll { overscroll-behavior-x: none; }
 .practice { padding-block: 128px; background: var(--bg-cream); scroll-margin-top: var(--nav-h); }
 .practice__head { padding: 0 var(--page-pad) 64px; }
 .practice__body {
+  /* Livre : même format pour toutes les reliures, seul le décor change */
+  --w: 159;
+  --h: 594;
+  --k: .86;
+  --tome-h: calc(var(--h) * var(--k) * 1px);
+  --pad: 64px; /* marge haute et basse d'une prestation : le livre collant s'aligne sur son titre */
   display: grid;
-  grid-template-columns: 250px minmax(0, 1fr);
-  column-gap: 96px;
+  grid-template-columns: 250px minmax(169px, 1fr) minmax(0, 640px);
+  column-gap: 64px;
   align-items: start;
   width: min(var(--container), 100% - 2 * var(--page-pad));
   margin-inline: auto;
 }
 /* Sommaire de la page « Le Cabinet » ; la prestation lue est en primaire */
-.practice__toc { position: sticky; top: calc(var(--nav-h) + 64px); padding-top: 64px; }
+.practice__toc { position: sticky; top: var(--nav-h); padding-top: var(--pad); }
 .practice__toc .toc__list { list-style: none; }
 .practice__toc .toc__name { color: inherit; }
 .practice__toc .toc__link[aria-current] { color: var(--typo-primary); }
@@ -3101,24 +3097,43 @@ html.has-hscroll { overscroll-behavior-x: none; }
   .practice__toc .toc__link:hover .toc__name { color: var(--typo-primary); }
 }
 
+/* Livre collant : dos seul, ombre des livres de la section « Sans / Avec le Cabinet ».
+   Les reliures (.tome) sont empilées ; js/hotellerie.js découvre celle de la prestation lue. */
+.practice__tomes {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--pad));
+  width: calc(var(--w) * var(--k) * 1px);
+  height: var(--tome-h);
+  margin: var(--pad) 0 0 32px;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow:
+    2px 2px 3px rgba(33, 18, 19, .28),
+    10px 10px 18px -4px rgba(33, 18, 19, .26),
+    28px 26px 48px -14px rgba(33, 18, 19, .22);
+}
+html:not(.js) .practice__tomes { position: relative; top: 0; } /* sans JS, la première reliure reste avec sa prestation */
+.tome { position: absolute; inset: 0; border-radius: inherit; }
+.tome ~ .tome { visibility: hidden; }
+/* Changement de reliure : la nouvelle recouvre la précédente du bas vers le haut, bord fondu (--reveal : 0 → 1) */
+.tome.is-turning {
+  --edge-at: calc(var(--reveal) * 135%);
+  mask-image: linear-gradient(to top, #000 calc(var(--edge-at) - 35%), transparent var(--edge-at));
+  will-change: transform; /* calque composité : cuir et reliefs ne sont pas redessinés à chaque image */
+}
+
 .practice__list { list-style: none; }
 .prestation {
   display: grid;
-  grid-template-columns: 137px minmax(0, 640px); /* volume le plus large : 159px × .86 */
-  grid-template-areas: "tome intro" "tome list";
-  grid-template-rows: auto 1fr;
-  justify-content: space-between;
-  column-gap: 64px;
+  align-content: start;
   row-gap: 32px;
-  padding-block: 64px;
+  min-height: calc(var(--tome-h) + 2 * var(--pad)); /* au moins la hauteur du livre : une reliure à la fois */
+  padding-block: var(--pad);
   border-top: .5px solid var(--stroke-secondary);
   scroll-margin-top: var(--nav-h);
 }
-.prestation:last-child { padding-bottom: 0; }
+.prestation:last-child { min-height: calc(var(--tome-h) + var(--pad)); padding-bottom: 0; }
 .prestation:focus { outline: none; } /* cible des liens du sommaire et du hero (focus déplacé en JS) */
-.prestation .tome { grid-area: tome; justify-self: center; position: sticky; top: calc(var(--nav-h) + 64px); }
-.prestation__intro { grid-area: intro; }
-.prestation__list { grid-area: list; }
 .prestation__title {
   font-family: var(--font-primary);
   font-weight: 500;
@@ -3162,6 +3177,42 @@ html.has-hscroll { overscroll-behavior-x: none; }
   letter-spacing: -0.01em;
 }
 
+/* ---------- Page « Hôtellerie de plein air » ---------- */
+/* Pas de mot seul en dernière ligne */
+.page-plein-air :is(.hero__title, .stakes__head .hotel-head__title, .cta__title) { text-wrap: balance; }
+.page-plein-air :is(.hotel-head__lead, .cta__text) { text-wrap: pretty; }
+
+/* Volume « Exploitation » en sable, la reliure du livre « plein air » de l'accueil :
+   l'ocre se perdrait à côté de l'or sur le visuel rouge du hero */
+.page-plein-air .tome--exploitation { --cover: #e5c9a4; }
+.page-plein-air .tome--exploitation,
+.page-plein-air .tome--exploitation .book__cover--filets { --grain: url("../assets/book-calf-blond.svg") 0 0 / 320px 320px; }
+.page-plein-air .tome--exploitation :is(.book__lettering, .book__imprint) {
+  color: #3b2416;
+  filter: drop-shadow(0 .5px 0 rgba(255, 248, 236, .4));
+}
+
+/* 02 — Le secteur en chiffres : la croix de l'accueil (.stats), en-tête au centre.
+   Cartes de 500 × 300, ou plus hautes quand l'en-tête de la rangée centrale le demande */
+.sector { padding-block: 96px; }
+.sector .stat { aspect-ratio: auto; min-height: calc(min(100vw, 1500px) / 5); }
+.sector__head { justify-content: center; padding: 40px 32px; }
+.sector__head > * { width: 100%; }
+.sector__head .hotel-head__title { font-size: min(var(--fs-3xl), 8.6cqi); } /* comme la citation de l'accueil */
+.sector__head .hotel-head__lead { font-size: var(--fs-s); }
+.sector sup { font-size: .65em; line-height: 0; }
+
+/* 03 — Spécificités. Textes plus longs que sur l'accueil : ils peuvent dépasser l'illustration, le filet garde son écart
+   (sous 600px, la ligne a déjà cette marge) */
+@media (min-width: 601px) {
+  .page-plein-air .expertise__body { padding-bottom: 16px; }
+}
+
+/* 04 — Domaines d'intervention sans texte d'introduction : la liste remonte sous le titre,
+   et le livre, un peu plus petit, s'accorde à sa hauteur */
+.page-plein-air .prestation { row-gap: 20px; }
+.page-plein-air .practice__body { --k: .74; }
+
 @media (max-width: 1199px) {
   .opening__card { --card-pad: 48px; column-gap: 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Damier en deux colonnes : le texte et son chiffre alternent d'une rangée à l'autre */
@@ -3173,11 +3224,13 @@ html.has-hscroll { overscroll-behavior-x: none; }
       "third  right";
   }
   .heritage__stat { min-height: calc(100vw * .3); }
-  .practice__body { grid-template-columns: minmax(0, 1fr); }
+  .practice__body { grid-template-columns: minmax(137px, 1fr) minmax(0, 640px); }
   .practice__toc { display: none; }
+  .practice__tomes { margin-left: 0; }
 }
 @media (max-height: 760px) {
-  .tome { --k: .72; }
+  .practice__body,
+  .page-plein-air .practice__body { --k: .72; }
 }
 @media (max-width: 991px) {
   .opening { padding-bottom: 48px; }
@@ -3186,15 +3239,27 @@ html.has-hscroll { overscroll-behavior-x: none; }
   .heritage { padding-block: 96px 72px; }
   .heritage__head { padding-bottom: 48px; }
   .heritage__more { padding-top: 48px; }
+  /* Croix dépliée en deux colonnes, comme sur l'accueil : l'en-tête au-dessus */
+  .sector { padding-block: 0; }
+  .sector .stat { min-height: calc(100vw * .3); }
+  .sector__head { padding: 96px var(--page-pad) 48px; }
+  .sector__head .hotel-head__title { font-size: var(--fs-3xl); }
+  .sector__head .hotel-head__lead { margin-inline: auto; font-size: var(--fs-m); }
   .stakes,
   .practice { padding-block: 96px; }
   .stakes__head { grid-template-columns: minmax(0, 1fr); row-gap: 24px; padding-bottom: 48px; }
   .stakes__lead { padding-left: 0; }
 }
 @media (max-width: 767px) {
-  .tome { --k: .56; border-radius: 6px; }
-  .prestation { grid-template-columns: 90px minmax(0, 1fr); grid-template-areas: "tome intro" "list list"; column-gap: 24px; row-gap: 24px; padding-block: 48px; }
-  .prestation .tome { position: relative; top: 0; justify-self: start; }
+  .practice__body,
+  .page-plein-air .practice__body { --k: .56; --pad: 48px; grid-template-columns: 90px minmax(0, 1fr); column-gap: 24px; }
+  .practice__tomes { border-radius: 6px; }
+  .prestation { row-gap: 24px; }
+  .page-plein-air .prestation { row-gap: 12px; }
+}
+@media (max-height: 560px) { /* téléphone à l'horizontale : le livre tient sous la navbar */
+  .practice__body,
+  .page-plein-air .practice__body { --k: .46; --pad: 32px; }
 }
 @media (max-width: 600px) {
   .opening { padding-bottom: 32px; }
@@ -3205,12 +3270,14 @@ html.has-hscroll { overscroll-behavior-x: none; }
   .heritage__cell { padding: 40px var(--page-pad); }
   .heritage__stat { min-height: 60vw; }
   .heritage__more { padding-top: 40px; }
+  .sector .stat { min-height: 60vw; }
+  .sector__head { padding: 72px var(--page-pad) 40px; }
   .stakes,
   .practice { padding-block: 72px; }
   .stakes__head,
   .practice__head { padding-bottom: 40px; }
-  .tome { --k: .46; }
-  .prestation { grid-template-columns: 74px minmax(0, 1fr); column-gap: 20px; }
+  .practice__body,
+  .page-plein-air .practice__body { --k: .46; grid-template-columns: 74px minmax(0, 1fr); column-gap: 20px; }
   .prestation__text { margin-top: 12px; font-size: var(--fs-s); }
   .prestation__item { font-size: var(--fs-s); }
 }

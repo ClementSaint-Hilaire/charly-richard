@@ -6,6 +6,8 @@
   <title>Avocat en hôtellerie — Cabinet Charly-Richard</title>
   <meta name="description" content="Depuis les années 1970, le Cabinet Charly-Richard accompagne les hôteliers, entrepreneurs et investisseurs dans leurs opérations d’acquisition, de cession, de développement et de transmission.">
   <script>document.documentElement.classList.add('js');</script>
+  <!-- Dans le <head> : la navbar est prête dès le premier affichage. data-persist : elle reste en place de page en page -->
+  <script src="js/navbar.js" data-persist></script>
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +23,7 @@
     <nav class="navbar__links" aria-label="Navigation principale">
       <a href="#">Réalisation</a>
       <a href="hotellerie.html" aria-current="page">Hotellerie</a>
-      <a href="#">Plein air</a>
+      <a href="hotellerie-de-plein-air.html">Plein air</a>
       <a href="a-propos.html">Le Cabinet</a>
     </nav>
     <a href="index.html" class="navbar__logo ccr-logo" aria-label="Cabinet Charly-Richard — accueil" data-logo>
@@ -286,7 +288,7 @@
     </section>
 
     <!-- ============ 04 — Nos prestations ============
-         Sommaire collant (≥ 1200px) et sept volumes : chaque reliure accompagne la lecture de sa prestation. -->
+         Sommaire (≥ 1200px) et livre collants : le livre garde sa place et change de reliure d'une prestation à l'autre. -->
     <section class="practice" id="prestations" aria-labelledby="practice-title">
       <header class="hotel-head practice__head" data-head>
         <p class="hotel-head__eyebrow">Un accompagnement de bout en bout</p>
@@ -305,23 +307,104 @@
             <li class="toc__item"><a class="toc__link" href="#differends"><span class="toc__name">Différends</span><span class="toc__leader" aria-hidden="true"></span><span class="toc__theme">07</span></a></li>
           </ol>
         </nav>
+        <!-- Un seul livre, collant : une reliure par prestation, dans le même ordre que la liste (js/hotellerie.js, 3.) -->
+        <div class="practice__tomes" aria-hidden="true" data-tomes>
+          <div class="tome tome--acquisition" data-tome>
+            <span class="book__cover book__cover--jansen">
+              <span class="book__caisson"></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson book__caisson--titre"><span class="book__lettering">Acquisition</span></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
+            </span>
+          </div>
+          <div class="tome tome--cession" data-tome>
+            <span class="book__cover book__cover--piece">
+              <span class="book__caisson book__caisson--cartouche"></span>
+              <span class="book__nerf"></span>
+              <span class="book__piece"><span class="book__lettering">Cession</span></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson book__caisson--cartouche book__caisson--long"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__nerf"></span>
+              <span class="book__piece book__piece--marque"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson book__caisson--cartouche"></span>
+            </span>
+          </div>
+          <div class="tome tome--societes" data-tome>
+            <span class="book__cover book__cover--nerfs">
+              <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson book__caisson--titre"><span class="book__lettering">Droit des sociétés</span></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+            </span>
+          </div>
+          <div class="tome tome--fiscalite" data-tome>
+            <span class="book__cover">
+              <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
+              <span class="book__frame"><span class="book__title">Fiscalité et patrimoine</span></span>
+              <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
+            </span>
+          </div>
+          <div class="tome tome--exploitation" data-tome>
+            <span class="book__cover book__cover--filets">
+              <span class="book__filets"></span>
+              <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__filets"></span>
+              <span class="book__caisson book__caisson--titre"><span class="book__lettering">Exploitation</span></span>
+              <span class="book__filets"></span>
+              <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__filets"></span>
+              <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__filets"></span>
+              <span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
+              <span class="book__filets"></span>
+            </span>
+          </div>
+          <div class="tome tome--transmission" data-tome>
+            <span class="book__cover book__cover--filets">
+              <span class="book__filets"></span>
+              <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__filets"></span>
+              <span class="book__caisson book__caisson--titre"><span class="book__lettering">Transmission</span></span>
+              <span class="book__filets"></span>
+              <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__filets"></span>
+              <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__filets"></span>
+              <span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
+              <span class="book__filets"></span>
+            </span>
+          </div>
+          <div class="tome tome--differends" data-tome>
+            <span class="book__cover book__cover--piece">
+              <span class="book__caisson book__caisson--cartouche"></span>
+              <span class="book__nerf"></span>
+              <span class="book__piece"><span class="book__lettering">Prévention des différends</span></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson book__caisson--cartouche book__caisson--long"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
+              <span class="book__nerf"></span>
+              <span class="book__piece book__piece--marque"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
+              <span class="book__nerf"></span>
+              <span class="book__caisson book__caisson--cartouche"></span>
+            </span>
+          </div>
+        </div>
         <ol class="practice__list">
           <li class="prestation" id="acquisition" data-prestation>
-            <div class="tome tome--acquisition" style="--w:159;--h:594" aria-hidden="true" data-tome>
-              <span class="book__cover book__cover--jansen">
-                <span class="book__caisson"></span>
-                <span class="book__nerf"></span>
-                <span class="book__caisson book__caisson--titre"><span class="book__lettering">Acquisition</span></span>
-                <span class="book__nerf"></span>
-                <span class="book__caisson"></span>
-                <span class="book__nerf"></span>
-                <span class="book__caisson"></span>
-                <span class="book__nerf"></span>
-                <span class="book__caisson"></span>
-                <span class="book__nerf"></span>
-                <span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
-              </span>
-            </div>
             <div class="prestation__intro">
               <h3 class="prestation__title">Acquisition hôtelière</h3>
               <p class="prestation__text">Que vous réalisiez votre première acquisition ou développiez un portefeuille d’établissements, nous vous accompagnons dans la préparation, la structuration et la réalisation de votre opération.</p>
@@ -336,19 +419,6 @@
             </ul>
           </li>
           <li class="prestation" id="cession" data-prestation>
-            <div class="tome tome--cession" style="--w:133;--h:549" aria-hidden="true" data-tome>
-              <span class="book__cover book__cover--piece">
-                <span class="book__caisson book__caisson--cartouche"></span>
-                <span class="book__nerf"></span>
-                <span class="book__piece"><span class="book__lettering">Cession</span></span>
-                <span class="book__nerf"></span>
-                <span class="book__caisson book__caisson--cartouche book__caisson--long"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
-                <span class="book__nerf"></span>
-                <span class="book__piece book__piece--marque"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
-                <span class="book__nerf"></span>
-                <span class="book__caisson book__caisson--cartouche"></span>
-              </span>
-            </div>
             <div class="prestation__intro">
               <h3 class="prestation__title">Cession hôtelière</h3>
               <p class="prestation__text">La vente d’un hôtel est souvent l’aboutissement de plusieurs années de travail. Nous vous accompagnons dans la préparation de votre cession, la négociation de ses conditions juridiques et la préservation de vos intérêts.</p>
@@ -362,21 +432,6 @@
             </ul>
           </li>
           <li class="prestation" id="societes" data-prestation>
-            <div class="tome tome--societes" style="--w:133;--h:652" aria-hidden="true" data-tome>
-              <span class="book__cover book__cover--nerfs">
-                <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
-                <span class="book__nerf"></span>
-                <span class="book__caisson book__caisson--titre"><span class="book__lettering">Droit des sociétés</span></span>
-                <span class="book__nerf"></span>
-                <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
-                <span class="book__nerf"></span>
-                <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
-                <span class="book__nerf"></span>
-                <span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
-                <span class="book__nerf"></span>
-                <span class="book__caisson"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
-              </span>
-            </div>
             <div class="prestation__intro">
               <h3 class="prestation__title">Droit des sociétés</h3>
               <p class="prestation__text">De la constitution de votre société à l’organisation d’un groupe hôtelier, nous concevons des structures juridiques adaptées à votre activité, à vos associés et à vos perspectives de développement.</p>
@@ -391,13 +446,6 @@
             </ul>
           </li>
           <li class="prestation" id="fiscalite" data-prestation>
-            <div class="tome tome--fiscalite" style="--w:144;--h:594" aria-hidden="true" data-tome>
-              <span class="book__cover">
-                <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
-                <span class="book__frame"><span class="book__title">Fiscalité et patrimoine</span></span>
-                <span class="book__bands"><span class="book__band"><img src="assets/book-band-1.svg" alt=""></span><span class="book__band"><img src="assets/book-band-2.svg" alt=""></span></span>
-              </span>
-            </div>
             <div class="prestation__intro">
               <h3 class="prestation__title">Fiscalité et patrimoine</h3>
               <p class="prestation__text">Nous étudions les implications fiscales et patrimoniales de vos projets afin de vous orienter vers les solutions les plus adaptées à votre situation, dans le respect du cadre légal.</p>
@@ -411,21 +459,6 @@
             </ul>
           </li>
           <li class="prestation" id="exploitation" data-prestation>
-            <div class="tome tome--exploitation" style="--w:144;--h:549" aria-hidden="true" data-tome>
-              <span class="book__cover book__cover--filets">
-                <span class="book__filets"></span>
-                <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
-                <span class="book__filets"></span>
-                <span class="book__caisson book__caisson--titre"><span class="book__lettering">Exploitation</span></span>
-                <span class="book__filets"></span>
-                <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
-                <span class="book__filets"></span>
-                <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
-                <span class="book__filets"></span>
-                <span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
-                <span class="book__filets"></span>
-              </span>
-            </div>
             <div class="prestation__intro">
               <h3 class="prestation__title">Exploitation et réglementation hôtelière</h3>
               <p class="prestation__text">L’exploitation d’un hôtel soulève des problématiques juridiques quotidiennes. Nous vous accompagnons dans leur compréhension et leur résolution, afin de préserver la continuité de votre activité.</p>
@@ -440,21 +473,6 @@
             </ul>
           </li>
           <li class="prestation" id="transmission" data-prestation>
-            <div class="tome tome--transmission" style="--w:159;--h:632" aria-hidden="true" data-tome>
-              <span class="book__cover book__cover--filets">
-                <span class="book__filets"></span>
-                <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
-                <span class="book__filets"></span>
-                <span class="book__caisson book__caisson--titre"><span class="book__lettering">Transmission</span></span>
-                <span class="book__filets"></span>
-                <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
-                <span class="book__filets"></span>
-                <span class="book__caisson"><img class="book__fleuron book__fleuron--petit" src="assets/book-fleuron.svg" alt=""></span>
-                <span class="book__filets"></span>
-                <span class="book__caisson"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
-                <span class="book__filets"></span>
-              </span>
-            </div>
             <div class="prestation__intro">
               <h3 class="prestation__title">Transmission d’entreprise</h3>
               <p class="prestation__text">Transmettre un hôtel, c’est transmettre bien plus qu’un actif. Nous vous aidons à organiser le passage de relais en tenant compte des intérêts de votre entreprise, de votre famille et de votre patrimoine.</p>
@@ -468,19 +486,6 @@
             </ul>
           </li>
           <li class="prestation" id="differends" data-prestation>
-            <div class="tome tome--differends" style="--w:159;--h:575" aria-hidden="true" data-tome>
-              <span class="book__cover book__cover--piece">
-                <span class="book__caisson book__caisson--cartouche"></span>
-                <span class="book__nerf"></span>
-                <span class="book__piece"><span class="book__lettering">Prévention des différends</span></span>
-                <span class="book__nerf"></span>
-                <span class="book__caisson book__caisson--cartouche book__caisson--long"><img class="book__fleuron" src="assets/book-fleuron.svg" alt=""></span>
-                <span class="book__nerf"></span>
-                <span class="book__piece book__piece--marque"><span class="book__imprint">Cabinet<br>Charly-Richard</span></span>
-                <span class="book__nerf"></span>
-                <span class="book__caisson book__caisson--cartouche"></span>
-              </span>
-            </div>
             <div class="prestation__intro">
               <h3 class="prestation__title">Prévention et résolution des différends</h3>
               <p class="prestation__text">Nous privilégions l’anticipation, la négociation et la recherche de solutions amiables lorsque les circonstances le permettent. Notre conviction est qu’une relation contractuelle claire constitue la première protection contre les différends.</p>
@@ -586,7 +591,7 @@
       <nav class="footer__nav" aria-label="Plan du site">
         <a href="#">Réalisation</a>
         <a href="hotellerie.html" aria-current="page">Hotellerie</a>
-        <a href="#">Plein air</a>
+        <a href="hotellerie-de-plein-air.html">Plein air</a>
         <a href="a-propos.html">Le Cabinet</a>
         <a href="#">Services</a>
         <a href="contact.html">Contact</a>
@@ -654,7 +659,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/SplitText.min.js"></script>
-  <script src="js/navbar.js"></script>
   <script src="js/footer.js"></script>
   <script src="js/hotellerie.js"></script>
   <script src="js/expertises.js"></script>

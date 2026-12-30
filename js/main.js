@@ -315,7 +315,8 @@ function setupRecede() {
 
 /* ---------- 6. Intro du hero ----------
    1. h1 : chaque ligne monte depuis le bas, derrière un masque
-   2. surtitre  3. paragraphe  4. boutons  5. navbar (logo, liens, droite) */
+   2. surtitre  3. paragraphe  4. boutons  5. navbar (logo, liens, droite),
+   sauf si elle vient de la page précédente (js/navbar.js, 1.) */
 function heroIntro() {
   const q = (sel) => [...document.querySelectorAll(sel)];
   const title = document.querySelector(".hero__title");
@@ -340,14 +341,17 @@ function heroIntro() {
   const ease = "power3.out";
   const fade = { autoAlpha: 0, y: 14, duration: 0.8, ease };
 
-  return gsap.timeline({ delay: 0.15, onComplete: () => split.revert() })
+  const tl = gsap.timeline({ delay: 0.15, onComplete: () => split.revert() })
     .from(split.lines, { yPercent: 105, duration: 1.1, ease: "power4.out", stagger: 0.11 })
     .from(eyebrow, fade, 0.45)
     .from(text, fade, 0.65)
-    .from(ctas, { ...fade, stagger: 0.08 }, 0.8)
-    .from(logo, { autoAlpha: 0, y: -10, duration: 0.7, ease }, 1.0)
-    .from(links, { autoAlpha: 0, y: -10, duration: 0.6, ease, stagger: 0.05 }, 1.1)
-    .from(right, { autoAlpha: 0, y: -10, duration: 0.6, ease, stagger: 0.06 }, 1.15);
+    .from(ctas, { ...fade, stagger: 0.08 }, 0.8);
+  if (!document.documentElement.classList.contains("nav-persist")) {
+    tl.from(logo, { autoAlpha: 0, y: -10, duration: 0.7, ease }, 1.0)
+      .from(links, { autoAlpha: 0, y: -10, duration: 0.6, ease, stagger: 0.05 }, 1.1)
+      .from(right, { autoAlpha: 0, y: -10, duration: 0.6, ease, stagger: 0.06 }, 1.15);
+  }
+  return tl;
 }
 
 /* ---------- 7. Logo : voir js/navbar.js ---------- */
